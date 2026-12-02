@@ -160,9 +160,9 @@ cell from the sibling row.
 
 The JetBrains group holds one row, Junie Lite. It is a tier, not a model
 release, so the table above has no JetBrains row. Its primary column is
-Junie. Its effort row reads `no effort setting` across three columns,
-until JetBrains adds an effort setting. Its bookmark is `Junie Lite` under
-`Junie Docs`. When a run must change this row, ask the user first.
+Junie. Its effort row reads `high by default` across three columns.
+Its bookmark is `Junie Lite` under `Junie Docs`. When a run must change
+this row, ask the user first.
 
 ## Row order
 
