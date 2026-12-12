@@ -838,7 +838,9 @@
   .pagerail a:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
 
   @media (max-width: 1024px) {
-    .withpagerail { grid-template-columns: 1fr; gap: 0; }
+    /* minmax(0, 1fr), not 1fr: a plain 1fr column grows as wide as its
+       widest row, and then the page is wider than the window. */
+    .withpagerail { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .pagerail { position: static; margin-bottom: 36px; }
   }
 
