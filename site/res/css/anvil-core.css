@@ -794,11 +794,11 @@
     overflow-wrap: anywhere;
   }
   .pagerail a.sub { padding-left: 24px; font-size: 11.5px; }
-  /* .dotted adds a mark. --rail sets its color; --rail-mark can supply a
-     character. The absolute mark keeps wrapped labels aligned with their text. */
+  /* .dotted adds a dot. --rail sets its color. The absolute dot keeps
+     wrapped labels aligned with their text. */
   .pagerail a.dotted { position: relative; padding-left: 24px; }
   .pagerail a.dotted::before {
-    content: var(--rail-mark, "");
+    content: "";
     position: absolute;
     left: 11px;
     top: 8px;
@@ -806,13 +806,7 @@
     height: 6px;
     border-radius: 50%;
     background: var(--rail, var(--ember));
-    color: var(--rail, var(--ember));
-    font-size: 9px;
-    line-height: 6px;
-    text-align: center;
   }
-  /* a character mark draws itself, so the circle behind it goes away */
-  .pagerail a.dotted[style*="--rail-mark"]::before { background: none; }
   /* Only an authored return-to-top entry receives the separator. */
   .pagerail li:has(> .totop) { margin-bottom: 7px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
   /* li.ruled opens a new run of entries with the same divider, e.g. a page's
