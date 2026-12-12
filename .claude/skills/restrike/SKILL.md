@@ -207,6 +207,8 @@ the Balancing page fix in step 6.
    - lowered: `movemark down` with the entity `&#10136;`.
 3. **Bookmarks link** in `site/bookmarks/index.html`. One entry under the
    vendor's bookmarks group, titled `<Model Name> Model`, with the doc URL.
+   The row holds the URL two times: the `href`, and the visible text
+   without the scheme. Change both.
 4. **Riff example code block** at the bottom of the Models page. It names
    several launchers. A retire can leave a stale name here.
 5. **CSS min-width note** in `site/forge/models/models.css`.
