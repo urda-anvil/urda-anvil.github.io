@@ -613,7 +613,7 @@
 
   /* ---- Bookmark directory ---- */
   /* Each group is a section with a colored left rail (--rail, set inline per
-     group by the renderer) and dense rows: name, dotted leader, short URL. */
+     group) and dense rows: name, dotted leader, short URL. */
   .bookmark-groups { display: flex; flex-direction: column; gap: 24px; }
 
   /* A divider groups related bookmark sections. --rail supplies its accent. */

@@ -18,8 +18,6 @@
   <link rel="apple-touch-icon" href="/res/img/apple-touch-icon.png">
   <link rel="manifest" href="/res/img/site.webmanifest">
   <link rel="stylesheet" href="/res/css/anvil-core.css">
-  <script src="/bookmarks/bookmarks.js" defer></script>
-  <script src="/res/js/anvil-anchors.js" defer></script>
   <script src="/res/js/anvil-pagerail.js" defer></script>
   <script src="/res/js/anvil-analytics.js" defer></script>
 </head>
@@ -46,11 +44,165 @@
     <p class="lede">This page is a library of links and resources for working with models, agents, and more. Browse it, and take what helps.</p>
 
     <div class="withpagerail">
-      <nav class="pagerail" id="page-rail" aria-label="On this page" data-pagerail="auto">
+      <nav class="pagerail" id="page-rail" aria-label="On this page">
         <p class="pagerail-title">On this page</p>
-        <ul><li><a class="totop" href="#top">Bookmarks</a></li></ul>
+        <ul>
+          <li><a class="totop" href="#top">Bookmarks</a></li>
+          <li><a href="#anthropic">Anthropic</a></li>
+          <li><a class="sub dotted" href="#claude" style="--rail: var(--sl-red)">Claude</a></li>
+          <li><a class="sub dotted" href="#claude-code" style="--rail: var(--sl-yellow)">Claude Code</a></li>
+          <li><a class="sub dotted" href="#claude-code-docs" style="--rail: var(--sl-green)">Claude Code - Docs</a></li>
+          <li><a class="sub dotted" href="#claude-models" style="--rail: var(--sl-cyan)">Claude Models</a></li>
+          <li><a class="sub dotted" href="#claude-platform-docs" style="--rail: var(--sl-blue)">Claude Platform Docs</a></li>
+          <li><a href="#openai">OpenAI</a></li>
+          <li><a class="sub dotted" href="#codex" style="--rail: var(--sl-red)">Codex</a></li>
+          <li><a class="sub dotted" href="#codex-docs" style="--rail: var(--sl-yellow)">Codex Docs</a></li>
+          <li><a class="sub dotted" href="#openai-platform-docs" style="--rail: var(--sl-green)">OpenAI Platform Docs</a></li>
+          <li><a href="#google">Google</a></li>
+          <li><a class="sub dotted" href="#gemini" style="--rail: var(--sl-cyan)">Gemini</a></li>
+          <li><a class="sub dotted" href="#gemini-api-docs" style="--rail: var(--sl-blue)">Gemini API Docs</a></li>
+          <li><a class="sub dotted" href="#antigravity" style="--rail: var(--sl-red)">Antigravity</a></li>
+          <li><a class="sub dotted" href="#antigravity-docs" style="--rail: var(--sl-yellow)">Antigravity Docs</a></li>
+          <li><a href="#jetbrains">JetBrains</a></li>
+          <li><a class="sub dotted" href="#junie-docs" style="--rail: var(--sl-green)">Junie Docs</a></li>
+        </ul>
       </nav>
-      <div id="bookmarks" class="bookmark-groups railed"></div>
+      <!-- To add a group: add one <section>, one <h3> with its id and its
+           permalink, and one rail entry. The section and the rail entry carry
+           the same accent. Accents follow one cycle in page order, the
+           rainbow order: red, yellow, green, cyan, blue. The cycle does not
+           restart at a vendor, so no two groups in a row share an accent. -->
+      <div class="bookmark-groups railed">
+        <h2 class="bm-vendor g-anthropic" id="anthropic">Anthropic<a class="heading-anchor" href="#anthropic" aria-label="Link to this section">#</a></h2>
+        <section class="bm-group" style="--rail: var(--sl-red)">
+          <h3 class="bm-group-title" id="claude">Claude<a class="heading-anchor" href="#claude" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://claude.ai" target="_blank" rel="noopener noreferrer"><span class="bm-name">Claude</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://claude.ai">claude.ai</span></a></li>
+            <li><a class="bm-row" href="https://platform.claude.com/cookbook" target="_blank" rel="noopener noreferrer"><span class="bm-name">Cookbook</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://platform.claude.com/cookbook">platform.claude.com/cookbook</span></a></li>
+            <li><a class="bm-row" href="https://claude.ai/customize" target="_blank" rel="noopener noreferrer"><span class="bm-name">Customize</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://claude.ai/customize">claude.ai/customize</span></a></li>
+            <li><a class="bm-row" href="https://claude.ai/recents" target="_blank" rel="noopener noreferrer"><span class="bm-name">Recent Chats</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://claude.ai/recents">claude.ai/recents</span></a></li>
+            <li><a class="bm-row" href="https://status.claude.com" target="_blank" rel="noopener noreferrer"><span class="bm-name">Status</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://status.claude.com">status.claude.com</span></a></li>
+            <li><a class="bm-row" href="https://claude.ai/settings/usage" target="_blank" rel="noopener noreferrer"><span class="bm-name">Usage</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://claude.ai/settings/usage">claude.ai/settings/usage</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-yellow)">
+          <h3 class="bm-group-title" id="claude-code">Claude Code<a class="heading-anchor" href="#claude-code" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://claude.ai/code" target="_blank" rel="noopener noreferrer"><span class="bm-name">Claude Code</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://claude.ai/code">claude.ai/code</span></a></li>
+            <li><a class="bm-row" href="https://claude.ai/code/artifacts" target="_blank" rel="noopener noreferrer"><span class="bm-name">Artifacts</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://claude.ai/code/artifacts">claude.ai/code/artifacts</span></a></li>
+            <li><a class="bm-row" href="https://clau.de/radio" target="_blank" rel="noopener noreferrer"><span class="bm-name">Radio</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://clau.de/radio">clau.de/radio</span></a></li>
+            <li><a class="bm-row" href="https://claude.ai/code/routines" target="_blank" rel="noopener noreferrer"><span class="bm-name">Routines</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://claude.ai/code/routines">claude.ai/code/routines</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-green)">
+          <h3 class="bm-group-title" id="claude-code-docs">Claude Code - Docs<a class="heading-anchor" href="#claude-code-docs" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/artifacts" target="_blank" rel="noopener noreferrer"><span class="bm-name">Artifacts</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/artifacts">code.claude.com/docs/en/artifacts</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/auto-mode-config" target="_blank" rel="noopener noreferrer"><span class="bm-name">Auto Mode</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/auto-mode-config">code.claude.com/docs/en/auto-mode-config</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer"><span class="bm-name">CHANGELOG</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/changelog">code.claude.com/docs/en/changelog</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/debug-your-config" target="_blank" rel="noopener noreferrer"><span class="bm-name">Debug Your Config</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/debug-your-config">code.claude.com/docs/en/debug-your-config</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener noreferrer"><span class="bm-name">Env Vars</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/env-vars">code.claude.com/docs/en/env-vars</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer"><span class="bm-name">Hooks</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/hooks">code.claude.com/docs/en/hooks</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer"><span class="bm-name">MCP</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/mcp">code.claude.com/docs/en/mcp</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer"><span class="bm-name">Memory</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/memory">code.claude.com/docs/en/memory</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/plugins/mods/overview" target="_blank" rel="noopener noreferrer"><span class="bm-name">Mods</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/plugins/mods/overview">code.claude.com/docs/en/plugins/mods/overview</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/output-styles" target="_blank" rel="noopener noreferrer"><span class="bm-name">Output Styles</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/output-styles">code.claude.com/docs/en/output-styles</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer"><span class="bm-name">Permissions</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/permissions">code.claude.com/docs/en/permissions</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/plugin-marketplaces" target="_blank" rel="noopener noreferrer"><span class="bm-name">Plugin Marketplaces</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/plugin-marketplaces">code.claude.com/docs/en/plugin-marketplaces</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener noreferrer"><span class="bm-name">Routines</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/routines">code.claude.com/docs/en/routines</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer"><span class="bm-name">Settings</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/settings">code.claude.com/docs/en/settings</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/settings-reference" target="_blank" rel="noopener noreferrer"><span class="bm-name">Settings Reference</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/settings-reference">code.claude.com/docs/en/settings-reference</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer"><span class="bm-name">Skills</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/skills">code.claude.com/docs/en/skills</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/statusline" target="_blank" rel="noopener noreferrer"><span class="bm-name">Status Line</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/statusline">code.claude.com/docs/en/statusline</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer"><span class="bm-name">Subagents</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/sub-agents">code.claude.com/docs/en/sub-agents</span></a></li>
+            <li><a class="bm-row" href="https://code.claude.com/docs/en/claude-directory" target="_blank" rel="noopener noreferrer"><span class="bm-name">The .claude Directory</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://code.claude.com/docs/en/claude-directory">code.claude.com/docs/en/claude-directory</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-cyan)">
+          <h3 class="bm-group-title" id="claude-models">Claude Models<a class="heading-anchor" href="#claude-models" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener noreferrer"><span class="bm-name">Models</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://platform.claude.com/docs/en/models/overview">platform.claude.com/docs/en/models/overview</span></a></li>
+            <li><a class="bm-row" href="https://platform.claude.com/docs/en/models/fable-5-2/overview" target="_blank" rel="noopener noreferrer"><span class="bm-name">Fable 5.2 Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://platform.claude.com/docs/en/models/fable-5-2/overview">platform.claude.com/docs/en/models/fable-5-2/overview</span></a></li>
+            <li><a class="bm-row" href="https://platform.claude.com/docs/en/models/mythos-5-2/overview" target="_blank" rel="noopener noreferrer"><span class="bm-name">Mythos 5.2 Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://platform.claude.com/docs/en/models/mythos-5-2/overview">platform.claude.com/docs/en/models/mythos-5-2/overview</span></a></li>
+            <li><a class="bm-row" href="https://platform.claude.com/docs/en/models/opus-5-5/overview" target="_blank" rel="noopener noreferrer"><span class="bm-name">Opus 5.5 Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://platform.claude.com/docs/en/models/opus-5-5/overview">platform.claude.com/docs/en/models/opus-5-5/overview</span></a></li>
+            <li><a class="bm-row" href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview" target="_blank" rel="noopener noreferrer"><span class="bm-name">Sonnet 5.5 Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://platform.claude.com/docs/en/models/sonnet-5-5/overview">platform.claude.com/docs/en/models/sonnet-5-5/overview</span></a></li>
+            <li><a class="bm-row" href="https://platform.claude.com/docs/en/models/haiku-5-5/overview" target="_blank" rel="noopener noreferrer"><span class="bm-name">Haiku 5.5 Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://platform.claude.com/docs/en/models/haiku-5-5/overview">platform.claude.com/docs/en/models/haiku-5-5/overview</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-blue)">
+          <h3 class="bm-group-title" id="claude-platform-docs">Claude Platform Docs<a class="heading-anchor" href="#claude-platform-docs" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank" rel="noopener noreferrer"><span class="bm-name">Effort</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://platform.claude.com/docs/en/build-with-claude/effort">platform.claude.com/docs/en/build-with-claude/effort</span></a></li>
+          </ul>
+        </section>
+        <h2 class="bm-vendor g-openai" id="openai">OpenAI<a class="heading-anchor" href="#openai" aria-label="Link to this section">#</a></h2>
+        <section class="bm-group" style="--rail: var(--sl-red)">
+          <h3 class="bm-group-title" id="codex">Codex<a class="heading-anchor" href="#codex" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer"><span class="bm-name">ChatGPT</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://chatgpt.com">chatgpt.com</span></a></li>
+            <li><a class="bm-row" href="https://chatgpt.com/scheduled" target="_blank" rel="noopener noreferrer"><span class="bm-name">Scheduled Tasks</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://chatgpt.com/scheduled">chatgpt.com/scheduled</span></a></li>
+            <li><a class="bm-row" href="https://chatgpt.com/settings/usage?tab=overview" target="_blank" rel="noopener noreferrer"><span class="bm-name">Usage</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://chatgpt.com/settings/usage?tab=overview">chatgpt.com/settings/usage?tab=overview</span></a></li>
+            <li><a class="bm-row" href="https://status.openai.com" target="_blank" rel="noopener noreferrer"><span class="bm-name">Status</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://status.openai.com">status.openai.com</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-yellow)">
+          <h3 class="bm-group-title" id="codex-docs">Codex Docs<a class="heading-anchor" href="#codex-docs" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://learn.chatgpt.com/docs/changelog?type=codex-cli" target="_blank" rel="noopener noreferrer"><span class="bm-name">Changelog</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://learn.chatgpt.com/docs/changelog?type=codex-cli">learn.chatgpt.com/docs/changelog?type=codex-cli</span></a></li>
+            <li><a class="bm-row" href="https://learn.chatgpt.com/docs/config-file/config-reference" target="_blank" rel="noopener noreferrer"><span class="bm-name">Configuration</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://learn.chatgpt.com/docs/config-file/config-reference">learn.chatgpt.com/docs/config-file/config-reference</span></a></li>
+            <li><a class="bm-row" href="https://learn.chatgpt.com/docs/config-file/config-sample" target="_blank" rel="noopener noreferrer"><span class="bm-name">Configuration - Config Sample</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://learn.chatgpt.com/docs/config-file/config-sample">learn.chatgpt.com/docs/config-file/config-sample</span></a></li>
+            <li><a class="bm-row" href="https://learn.chatgpt.com/docs/extend/mcp" target="_blank" rel="noopener noreferrer"><span class="bm-name">MCP</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://learn.chatgpt.com/docs/extend/mcp">learn.chatgpt.com/docs/extend/mcp</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-green)">
+          <h3 class="bm-group-title" id="openai-platform-docs">OpenAI Platform Docs<a class="heading-anchor" href="#openai-platform-docs" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://developers.openai.com/api/docs/models" target="_blank" rel="noopener noreferrer"><span class="bm-name">OpenAI Models</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://developers.openai.com/api/docs/models">developers.openai.com/api/docs/models</span></a></li>
+            <li><a class="bm-row" href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer"><span class="bm-name">GPT-6.3 Astra Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://developers.openai.com/api/docs/models/gpt-6.3-astra">developers.openai.com/api/docs/models/gpt-6.3-astra</span></a></li>
+            <li><a class="bm-row" href="https://developers.openai.com/api/docs/models/gpt-6.2-sol" target="_blank" rel="noopener noreferrer"><span class="bm-name">GPT-6.2 Sol Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://developers.openai.com/api/docs/models/gpt-6.2-sol">developers.openai.com/api/docs/models/gpt-6.2-sol</span></a></li>
+            <li><a class="bm-row" href="https://developers.openai.com/api/docs/models/gpt-6.1-terra" target="_blank" rel="noopener noreferrer"><span class="bm-name">GPT-6.1 Terra Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://developers.openai.com/api/docs/models/gpt-6.1-terra">developers.openai.com/api/docs/models/gpt-6.1-terra</span></a></li>
+            <li><a class="bm-row" href="https://developers.openai.com/api/docs/models/gpt-6-luna" target="_blank" rel="noopener noreferrer"><span class="bm-name">GPT-6 Luna Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://developers.openai.com/api/docs/models/gpt-6-luna">developers.openai.com/api/docs/models/gpt-6-luna</span></a></li>
+            <li><a class="bm-row" href="https://developers.openai.com/api/docs/models/gpt-daybreak-blue-latest" target="_blank" rel="noopener noreferrer"><span class="bm-name">Daybreak Blue Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://developers.openai.com/api/docs/models/gpt-daybreak-blue-latest">developers.openai.com/api/docs/models/gpt-daybreak-blue-latest</span></a></li>
+          </ul>
+        </section>
+        <h2 class="bm-vendor g-google" id="google">Google<a class="heading-anchor" href="#google" aria-label="Link to this section">#</a></h2>
+        <section class="bm-group" style="--rail: var(--sl-cyan)">
+          <h3 class="bm-group-title" id="gemini">Gemini<a class="heading-anchor" href="#gemini" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><span class="bm-name">Gemini</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://gemini.google.com/app">gemini.google.com/app</span></a></li>
+            <li><a class="bm-row" href="https://gemini.google.com/usage" target="_blank" rel="noopener noreferrer"><span class="bm-name">Usage</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://gemini.google.com/usage">gemini.google.com/usage</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-blue)">
+          <h3 class="bm-group-title" id="gemini-api-docs">Gemini API Docs<a class="heading-anchor" href="#gemini-api-docs" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://aistudio.google.com/docs/models" target="_blank" rel="noopener noreferrer"><span class="bm-name">Gemini Models</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://aistudio.google.com/docs/models">aistudio.google.com/docs/models</span></a></li>
+            <li><a class="bm-row" href="https://aistudio.google.com/docs/models/gemini-4-carbon" target="_blank" rel="noopener noreferrer"><span class="bm-name">Gemini 4 Carbon Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://aistudio.google.com/docs/models/gemini-4-carbon">aistudio.google.com/docs/models/gemini-4-carbon</span></a></li>
+            <li><a class="bm-row" href="https://aistudio.google.com/docs/models/gemini-4-neon" target="_blank" rel="noopener noreferrer"><span class="bm-name">Gemini 4 Neon Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://aistudio.google.com/docs/models/gemini-4-neon">aistudio.google.com/docs/models/gemini-4-neon</span></a></li>
+            <li><a class="bm-row" href="https://aistudio.google.com/docs/models/gemini-4-hydrogen" target="_blank" rel="noopener noreferrer"><span class="bm-name">Gemini 4 Hydrogen Model</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://aistudio.google.com/docs/models/gemini-4-hydrogen">aistudio.google.com/docs/models/gemini-4-hydrogen</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-red)">
+          <h3 class="bm-group-title" id="antigravity">Antigravity<a class="heading-anchor" href="#antigravity" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://antigravity.google/docs/changelog" target="_blank" rel="noopener noreferrer"><span class="bm-name">Changelog</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://antigravity.google/docs/changelog">antigravity.google/docs/changelog</span></a></li>
+          </ul>
+        </section>
+        <section class="bm-group" style="--rail: var(--sl-yellow)">
+          <h3 class="bm-group-title" id="antigravity-docs">Antigravity Docs<a class="heading-anchor" href="#antigravity-docs" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://antigravity.google/docs/cli/statusline" target="_blank" rel="noopener noreferrer"><span class="bm-name">Status Line Customization</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://antigravity.google/docs/cli/statusline">antigravity.google/docs/cli/statusline</span></a></li>
+            <li><a class="bm-row" href="https://antigravity.google/docs/models/#reasoning-model" target="_blank" rel="noopener noreferrer"><span class="bm-name">Models by Plan</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://antigravity.google/docs/models/#reasoning-model">antigravity.google/docs/models/#reasoning-model</span></a></li>
+          </ul>
+        </section>
+        <h2 class="bm-vendor g-jetbrains" id="jetbrains">JetBrains<a class="heading-anchor" href="#jetbrains" aria-label="Link to this section">#</a></h2>
+        <section class="bm-group" style="--rail: var(--sl-green)">
+          <h3 class="bm-group-title" id="junie-docs">Junie Docs<a class="heading-anchor" href="#junie-docs" aria-label="Link to this section">#</a></h3>
+          <ul class="bm-list">
+            <li><a class="bm-row" href="https://junie.jetbrains.com/docs/junie-lite.html" target="_blank" rel="noopener noreferrer"><span class="bm-name">Junie Lite</span><span class="bm-leader" aria-hidden="true"></span><span class="bm-url" title="https://junie.jetbrains.com/docs/junie-lite.html">junie.jetbrains.com/docs/junie-lite.html</span></a></li>
+          </ul>
+        </section>
+      </div>
     </div>
 
     <footer class="foot">
@@ -62,161 +214,5 @@
         <span class="creed-attr">- Peter Urda</span></p>
     </footer>
   </main>
-
-  <script>
-    // Bookmark data, grouped. Each group renders as its own rail-accented section.
-    // Titles drop the group prefix the source Firefox names carry; the section
-    // header supplies that context. Tags are retained on each link as the
-    // grouping metadata (a future filter can use them).
-    // Groups nest under a vendor so the renderer can drop a labeled divider
-    // between vendors, not just a rail color per topic group.
-    const VENDORS = [
-      {
-        vendor: "Anthropic",
-        groups: [
-          {
-            group: "Claude",
-            links: [
-              { title: "Claude", url: "https://claude.ai", tags: ["Claude"] },
-              { title: "Cookbook", url: "https://platform.claude.com/cookbook", tags: ["Claude"] },
-              { title: "Customize", url: "https://claude.ai/customize", tags: ["Claude"] },
-              { title: "Recent Chats", url: "https://claude.ai/recents", tags: ["Claude"] },
-              { title: "Status", url: "https://status.claude.com", tags: ["Claude", "Status Page"] },
-              { title: "Usage", url: "https://claude.ai/settings/usage", tags: ["Claude"] },
-            ],
-          },
-          {
-            group: "Claude Code",
-            links: [
-              { title: "Claude Code", url: "https://claude.ai/code", tags: ["Claude Code"] },
-              { title: "Artifacts", url: "https://claude.ai/code/artifacts", tags: ["Claude Code"] },
-              { title: "Radio", url: "https://clau.de/radio", tags: ["Claude Code"] },
-              { title: "Routines", url: "https://claude.ai/code/routines", tags: ["Claude Code"] },
-            ],
-          },
-          {
-            group: "Claude Code - Docs",
-            links: [
-              { title: "Artifacts", url: "https://code.claude.com/docs/en/artifacts", tags: ["Claude Code - Docs"] },
-              { title: "Auto Mode", url: "https://code.claude.com/docs/en/auto-mode-config", tags: ["Claude Code - Docs"] },
-              { title: "CHANGELOG", url: "https://code.claude.com/docs/en/changelog", tags: ["Claude Code - Docs"] },
-              { title: "Debug Your Config", url: "https://code.claude.com/docs/en/debug-your-config", tags: ["Claude Code - Docs"] },
-              { title: "Env Vars", url: "https://code.claude.com/docs/en/env-vars", tags: ["Claude Code - Docs"] },
-              { title: "Hooks", url: "https://code.claude.com/docs/en/hooks", tags: ["Claude Code - Docs"] },
-              { title: "MCP", url: "https://code.claude.com/docs/en/mcp", tags: ["Claude Code - Docs"] },
-              { title: "Memory", url: "https://code.claude.com/docs/en/memory", tags: ["Claude Code - Docs"] },
-              { title: "Mods", url: "https://code.claude.com/docs/en/plugins/mods/overview", tags: ["Claude Code - Docs"] },
-              { title: "Output Styles", url: "https://code.claude.com/docs/en/output-styles", tags: ["Claude Code - Docs"] },
-              { title: "Permissions", url: "https://code.claude.com/docs/en/permissions", tags: ["Claude Code - Docs"] },
-              { title: "Plugin Marketplaces", url: "https://code.claude.com/docs/en/plugin-marketplaces", tags: ["Claude Code - Docs"] },
-              { title: "Routines", url: "https://code.claude.com/docs/en/routines", tags: ["Claude Code - Docs"] },
-              { title: "Settings", url: "https://code.claude.com/docs/en/settings", tags: ["Claude Code - Docs"] },
-              { title: "Settings Reference", url: "https://code.claude.com/docs/en/settings-reference", tags: ["Claude Code - Docs"] },
-              { title: "Skills", url: "https://code.claude.com/docs/en/skills", tags: ["Claude Code - Docs"] },
-              { title: "Status Line", url: "https://code.claude.com/docs/en/statusline", tags: ["Claude Code - Docs"] },
-              { title: "Subagents", url: "https://code.claude.com/docs/en/sub-agents", tags: ["Claude Code - Docs"] },
-              { title: "The .claude Directory", url: "https://code.claude.com/docs/en/claude-directory", tags: ["Claude Code - Docs"] },
-            ],
-          },
-          {
-            group: "Claude Models",
-            links: [
-              { title: "Models", url: "https://platform.claude.com/docs/en/models/overview", tags: ["Claude Models"] },
-              { title: "Fable 5.2 Model", url: "https://platform.claude.com/docs/en/models/fable-5-2/overview", tags: ["Claude Models"] },
-              { title: "Mythos 5.2 Model", url: "https://platform.claude.com/docs/en/models/mythos-5-2/overview", tags: ["Claude Models"] },
-              { title: "Opus 5.5 Model", url: "https://platform.claude.com/docs/en/models/opus-5-5/overview", tags: ["Claude Models"] },
-              { title: "Sonnet 5.5 Model", url: "https://platform.claude.com/docs/en/models/sonnet-5-5/overview", tags: ["Claude Models"] },
-              { title: "Haiku 5.5 Model", url: "https://platform.claude.com/docs/en/models/haiku-5-5/overview", tags: ["Claude Models"] },
-            ],
-          },
-          {
-            group: "Claude Platform Docs",
-            links: [
-              { title: "Effort", url: "https://platform.claude.com/docs/en/build-with-claude/effort", tags: ["Claude Platform Docs"] },
-            ],
-          },
-        ],
-      },
-      {
-        vendor: "OpenAI",
-        groups: [
-          {
-            group: "Codex",
-            links: [
-              { title: "ChatGPT", url: "https://chatgpt.com", tags: ["Codex"] },
-              { title: "Scheduled Tasks", url: "https://chatgpt.com/scheduled", tags: ["Codex"] },
-              { title: "Usage", url: "https://chatgpt.com/settings/usage?tab=overview", tags: ["Codex"] },
-              { title: "Status", url: "https://status.openai.com", tags: ["Codex", "Status Page"] },
-            ],
-          },
-          {
-            group: "Codex Docs",
-            links: [
-              { title: "Changelog", url: "https://learn.chatgpt.com/docs/changelog?type=codex-cli", tags: ["Codex Docs"] },
-              { title: "Configuration", url: "https://learn.chatgpt.com/docs/config-file/config-reference", tags: ["Codex Docs"] },
-              { title: "Configuration - Config Sample", url: "https://learn.chatgpt.com/docs/config-file/config-sample", tags: ["Codex Docs"] },
-              { title: "MCP", url: "https://learn.chatgpt.com/docs/extend/mcp", tags: ["Codex Docs"] },
-            ],
-          },
-          {
-            group: "OpenAI Platform Docs",
-            links: [
-              { title: "OpenAI Models", url: "https://developers.openai.com/api/docs/models", tags: ["OpenAI Platform Docs"] },
-              { title: "GPT-6.3 Astra Model", url: "https://developers.openai.com/api/docs/models/gpt-6.3-astra", tags: ["OpenAI Platform Docs"] },
-              { title: "GPT-6.2 Sol Model", url: "https://developers.openai.com/api/docs/models/gpt-6.2-sol", tags: ["OpenAI Platform Docs"] },
-              { title: "GPT-6.1 Terra Model", url: "https://developers.openai.com/api/docs/models/gpt-6.1-terra", tags: ["OpenAI Platform Docs"] },
-              { title: "GPT-6 Luna Model", url: "https://developers.openai.com/api/docs/models/gpt-6-luna", tags: ["OpenAI Platform Docs"] },
-              { title: "Daybreak Blue Model", url: "https://developers.openai.com/api/docs/models/gpt-daybreak-blue-latest", tags: ["OpenAI Platform Docs"] },
-            ],
-          },
-        ],
-      },
-      {
-        vendor: "Google",
-        groups: [
-          {
-            group: "Gemini",
-            links: [
-              { title: "Gemini", url: "https://gemini.google.com/app", tags: ["Gemini"] },
-              { title: "Usage", url: "https://gemini.google.com/usage", tags: ["Gemini"] },
-            ],
-          },
-          {
-            group: "Gemini API Docs",
-            links: [
-              { title: "Gemini Models", url: "https://aistudio.google.com/docs/models", tags: ["Gemini API Docs"] },
-              { title: "Gemini 4 Carbon Model", url: "https://aistudio.google.com/docs/models/gemini-4-carbon", tags: ["Gemini API Docs"] },
-              { title: "Gemini 4 Neon Model", url: "https://aistudio.google.com/docs/models/gemini-4-neon", tags: ["Gemini API Docs"] },
-              { title: "Gemini 4 Hydrogen Model", url: "https://aistudio.google.com/docs/models/gemini-4-hydrogen", tags: ["Gemini API Docs"] },
-            ],
-          },
-          {
-            group: "Antigravity",
-            links: [
-              { title: "Changelog", url: "https://antigravity.google/docs/changelog", tags: ["Antigravity"] },
-            ],
-          },
-          {
-            group: "Antigravity Docs",
-            links: [
-              { title: "Status Line Customization", url: "https://antigravity.google/docs/cli/statusline", tags: ["Antigravity Docs"] },
-              { title: "Models by Plan", url: "https://antigravity.google/docs/models/#reasoning-model", tags: ["Antigravity Docs"] },
-            ],
-          },
-        ],
-      },
-      {
-        vendor: "JetBrains",
-        groups: [
-          {
-            group: "Junie Docs",
-            links: [
-              { title: "Junie Lite", url: "https://junie.jetbrains.com/docs/junie-lite.html", tags: ["Junie Docs"] },
-            ],
-          },
-        ],
-      },
-    ];
-  </script>
 </body>
 </html>

@@ -36,16 +36,18 @@ They do not observe later application mutations.
 Copy core assets from the same reviewed commit.
 Record that commit in the consumer repository's existing vendor documentation.
 Sync a script together with the stylesheet when the script uses new classes, such as `anvil-content.js` and `.disclosure`.
-Do not copy the site-specific catalog renderers or page riders as core assets.
+Do not copy the site-specific catalog renderer or page riders as core assets.
 
 ## Ownership and cascade
 
 Reusable presentation belongs in `anvil-core.css`.
 Page stylesheets contain domain-specific accents, content widths, and exceptional spacing.
 
-Catalog data stays in the Bookmarks and MCP HTML files.
-Their adjacent scripts render the domain data, so those catalogs require JavaScript.
-Core builds their outlines from the resulting headings.
+The Bookmarks rows, outline, and permalinks are static HTML, so that page shows without JavaScript.
+An authored permalink uses the markup that `anvil-anchors.js` writes, and the script skips a heading that has one.
+Catalog data for MCP stays in the MCP HTML file.
+Its adjacent script renders the domain data, so that catalog requires JavaScript.
+Core builds the MCP outline from the resulting headings.
 
 Navigation and footer markup remain static and consistent across pages.
 This preserves navigation without JavaScript and avoids a runtime template dependency.
