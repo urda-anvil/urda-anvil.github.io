@@ -11,7 +11,8 @@
    row merges the tiers a plan covers into a single span, so the row reads as a
    step chart and the comparison is structural rather than a grid to diff. Body
    figures lead with the monthly and show the yearly beneath; the totals row
-   leads with the effective (blended) monthly and a dim exact yearly. */
+   leads with the effective (blended) monthly and shows the exact yearly
+   beneath. */
 /* .compare is instantiated twice, once per focused vendor, as the two panels of
    a core .tabgroup. The ladders are alternatives, not stages: the same seven
    tiers reached by upgrading Anthropic first or OpenAI first, so exactly one is
@@ -51,12 +52,10 @@
    cells); ink like the other tables' row labels, while the figures stay muted
    so this table matches the tables on the Models page rather than shouting.
    font-size .86em (~11px, in line with .datatable thead th's own ~10.9px)
-   keeps most labels on one line inside a tier column's 98px text budget
-   (126px less 28px cell padding). white-space: normal then lets the two that
-   do not fit wrap rather than widen the table: "ChatGPT Pro 200" (16
-   characters, ~110px) breaks to "ChatGPT Pro" / "200". The monthly and
-   yearly lines below stay nowrap, since a currency figure must never break
-   mid-line. */
+   keeps every label on one line inside a tier column's text budget, see the
+   width arithmetic above. white-space: normal lets a longer label wrap
+   rather than widen the table. The monthly and yearly lines below stay
+   nowrap, since a currency figure must never break mid-line. */
 .datatable.compare td .plan { display: block; margin-bottom: 2px; color: var(--ink); font-size: .86em; white-space: normal; }
 /* yearly sits under the monthly, same muted weight as the rest of the table */
 .datatable.compare td .yr { display: block; margin-top: 1px; }
@@ -85,10 +84,8 @@
    between a pair. Content still clears it: the widest label, "JetBrains", is
    9 characters of mono at 14px (~78px) plus 26px left and 14px right padding,
    ~118px.
-   min-width: 120px rowlabel + 3 columns. The widest cell is "All Products
-   Pack, year 3+" (26 characters, mono at .92em of 14px, ~8.0px/char) at
-   ~208px plus 28px padding, ~236px; the Plan column gets 240px and the two
-   figure columns 120px each, so 120 + 240 + 2 * 120 = 600px. */
+   min-width: 120px rowlabel + 3 columns. The budget is 240px for the Plan
+   column and 120px for each figure column, so 120 + 240 + 2 * 120 = 600px. */
 .datatable.addons { min-width: 600px; }
 .datatable.addons thead th.rowlabel-col { width: 120px; }
 .datatable.addons thead th,
