@@ -56,7 +56,7 @@
         const line = triggerLine();
         active = railLinks[0];
         for (const link of railLinks) {
-          if (link.target && link.target.getBoundingClientRect().top <= line) {
+          if (link.target.getBoundingClientRect().top <= line) {
             active = link;
           }
         }
