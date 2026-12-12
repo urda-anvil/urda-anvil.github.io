@@ -12,7 +12,6 @@ Load only the optional scripts that a page needs.
 | Asset under `site/res/` | Contract                                               |
 | ----------------------- | ------------------------------------------------------ |
 | `css/anvil-core.css`    | Shared tokens, layout, typography, and components      |
-| `js/anvil-anchors.js`   | Permalinks for `main h2[id]` and `main h3[id]`         |
 | `js/anvil-pagerail.js`  | Authored or automatic outlines, with scroll tracking   |
 | `js/anvil-content.js`   | Lazy plain-text disclosure content                     |
 | `js/prism.js`           | Vendored highlighting and copy controls                |
@@ -26,7 +25,6 @@ Load them with `defer`, after any page renderer that creates their target elemen
 ```html
 <link rel="stylesheet" href="/res/css/anvil-core.css">
 <script src="/res/js/prism.js" defer></script>
-<script src="/res/js/anvil-anchors.js" defer></script>
 <script src="/res/js/anvil-pagerail.js" defer></script>
 ```
 
@@ -43,8 +41,15 @@ Do not copy page riders as core assets.
 Reusable presentation belongs in `anvil-core.css`.
 Page stylesheets contain domain-specific accents, content widths, and exceptional spacing.
 
-The rows, outlines, and permalinks of the Bookmarks page and the MCP page are static HTML, so both pages show without JavaScript.
-An authored permalink uses the markup that `anvil-anchors.js` writes, and the script skips a heading that has one.
+The rows and outlines of the Bookmarks page and the MCP page are static HTML, so both pages show without JavaScript.
+Heading permalinks are static HTML on every page.
+Each `h2` and `h3` that has an `id` in `main` ends with one:
+
+```html
+<h2 id="example">Example<a class="heading-anchor" href="#example" aria-label="Link to this section">#</a></h2>
+```
+
+Core shows the link when a reader hovers over the heading or moves keyboard focus to the link.
 
 Navigation and footer markup remain static and consistent across pages.
 This preserves navigation without JavaScript and avoids a runtime template dependency.
@@ -93,8 +98,8 @@ For automatic entries, place the rail and `.railed` content inside `.withpagerai
     <ul><li><a class="totop" href="#top">Overview</a></li></ul>
   </nav>
   <div class="railed">
-    <h2 id="details">Details</h2>
-    <h3 id="example">Example</h3>
+    <h2 id="details">Details<a class="heading-anchor" href="#details" aria-label="Link to this section">#</a></h2>
+    <h3 id="example">Example<a class="heading-anchor" href="#example" aria-label="Link to this section">#</a></h3>
   </div>
 </div>
 ```

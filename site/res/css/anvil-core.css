@@ -722,9 +722,10 @@
     border-top: 1px solid var(--border);
   }
 
-  /* "#" permalink anvil-anchors.js appends to any h2/h3 that already has an
-     id, so a reader can grab a direct link to that section. Hidden until the
-     heading is hovered or the link itself gets keyboard focus. */
+  /* "#" permalink at the end of an h2 or h3 that has an id, so a reader can
+     grab a direct link to that section. The page markup holds the link.
+     Hidden until the heading is hovered or the link itself gets keyboard
+     focus. */
   .heading-anchor {
     margin-left: .45em;
     color: var(--muted);

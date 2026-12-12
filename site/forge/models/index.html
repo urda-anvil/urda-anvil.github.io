@@ -20,7 +20,6 @@
   <link rel="stylesheet" href="/res/css/anvil-core.css">
   <link rel="stylesheet" href="/forge/models/models.css">
   <script src="/res/js/prism.js" defer></script>
-  <script src="/res/js/anvil-anchors.js" defer></script>
   <script src="/res/js/anvil-analytics.js" defer></script>
 </head>
 <body data-prismjs-copy-error="Copy manually">
@@ -45,7 +44,7 @@
     </header>
     <p class="lede">This page lists every model the anvil tracks, the harness that runs it, and the <a href="/forge/glossary/#effort">effort</a> it runs at. A <a href="/forge/glossary/#model">model</a> is the trained system that does the thinking. A <a href="/forge/glossary/#harness">harness</a> is the app that lets a model work on your files. A <code>riff</code> is one command that starts a model in its harness, with your flags already set. The anvil's <code>riff</code> is a bash function, shown <a href="#the-riff-bill-of-rights">below</a>, and you can build your own in any shell. For the plans behind these models, see <a href="/forge/balancing-the-anvil/">Balancing the Anvil</a>.</p>
 
-    <h2 class="divider-heading" id="model-coverage">Model Coverage</h2>
+    <h2 class="divider-heading" id="model-coverage">Model Coverage<a class="heading-anchor" href="#model-coverage" aria-label="Link to this section">#</a></h2>
 
     <p class="lede">The anvil runs each model through its vendor's harness. The cell where the two meet shows the <code>riff</code> the anvil uses to launch the model. Many models are also available in alternate harnesses. Junie, from JetBrains, is one of several, and it is the one the anvil tracks.</p>
 
@@ -148,7 +147,7 @@
     </div>
     <p class="flow-aside wide"><a class="notes-link" href="#model-notes">See model notes.</a></p>
 
-    <h2 class="divider-heading" id="effort-per-model">Effort per Model</h2>
+    <h2 class="divider-heading" id="effort-per-model">Effort per Model<a class="heading-anchor" href="#effort-per-model" aria-label="Link to this section">#</a></h2>
 
     <p class="lede">Effort is how much thinking a model puts into a response. The table compares a model's default level with the level the anvil targets. Start from these targets, then tune each one to what works best for you.</p>
 
@@ -194,7 +193,7 @@
       </table>
     </div>
 
-    <h2 class="divider-heading" id="the-riff-bill-of-rights">The riff bill of rights</h2>
+    <h2 class="divider-heading" id="the-riff-bill-of-rights">The riff bill of rights<a class="heading-anchor" href="#the-riff-bill-of-rights" aria-label="Link to this section">#</a></h2>
     <p class="lede">A <code>riff</code> is named after a musical riff, a short phrase you play again and again. Each one bakes in a harness, your model of choice, and any arguments you want. For example, you might run something like <code>riff opus</code> when the work in front of you calls for Opus. Whatever it launches, a <code>riff</code> owes you these:</p>
     <ul class="ulist wide">
       <li>Each model is a subcommand of one <code>riff</code> command, such as <code>riff opus</code>.</li>
@@ -267,9 +266,9 @@ riff() {
 }
 complete -F riff riff</code></pre>
 
-    <h2 class="divider-heading" id="references">References</h2>
+    <h2 class="divider-heading" id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 
-    <h3 class="subhead" id="model-notes">Model Notes</h3>
+    <h3 class="subhead" id="model-notes">Model Notes<a class="heading-anchor" href="#model-notes" aria-label="Link to this section">#</a></h3>
     <ul class="ulist wide">
       <li id="mythos-access"><span class="vendor-label g-anthropic">Claude Mythos</span> requires Anthropic verification. See the <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program" target="_blank" rel="noopener noreferrer">Cyber Verification Program</a>.</li>
       <li id="daybreak-access"><span class="vendor-label g-openai">OpenAI Daybreak</span> reduces cyber refusals for verified users. See the <a href="https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access-for-cyber-overview" target="_blank" rel="noopener noreferrer">Trusted Access for Cyber overview</a>.</li>
