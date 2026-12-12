@@ -112,7 +112,8 @@ Each rail link requires an existing target on the page, such as `id="top"` for t
 
 ## Code and disclosures
 
-The vendored Prism 1.29.0 bundle includes JSON, Bash, and TOML grammars.
+The vendored Prism 1.29.0 bundle includes JSON, Bash, TOML, and Markdown grammars.
+It also includes the Markup grammar, because the Markdown grammar extends it.
 It includes Toolbar, Show Language, and Copy to Clipboard plugins.
 The bundle header records its upstream sources and license attribution.
 Core supplies the token theme and toolbar styles.

@@ -542,8 +542,8 @@
   .code-toolbar > .codeblock.compact + .toolbar { position: static; flex-shrink: 0; }
 
   /* Prism token theme, scoped to .codeblock. Keyed to Prism's token classes
-     rather than any one language, so every grammar anvil-core vendors (see
-     res/js/prism.js) is already styled with no changes here. */
+     rather than any one language, so one rule serves every grammar that
+     anvil-core vendors (see res/js/prism.js) and that uses the class. */
   .codeblock .token.property,
   .codeblock .token.tag,
   .codeblock .token.attr-name,
@@ -563,6 +563,12 @@
   .codeblock .token.doctype { color: var(--muted); font-style: italic; }
   .codeblock .token.punctuation,
   .codeblock .token.operator { color: var(--ink); }
+  /* A Markdown heading is a "title" token. Its # marks take the heading
+     color, not the punctuation color. */
+  .codeblock .token.title { color: var(--ember); font-weight: 600; }
+  .codeblock .token.title .token.punctuation { color: inherit; }
+  .codeblock .token.bold { font-weight: 600; }
+  .codeblock .token.italic { font-style: italic; }
 
   /* ---- Disclosure panel ---- */
   .disclosure {
