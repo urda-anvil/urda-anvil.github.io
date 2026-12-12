@@ -19,9 +19,7 @@
   <link rel="manifest" href="/res/img/site.webmanifest">
   <link rel="stylesheet" href="/res/css/anvil-core.css">
   <link rel="stylesheet" href="/forge/mcp/mcp.css">
-  <script src="/forge/mcp/mcp.js" defer></script>
   <script src="/res/js/prism.js" defer></script>
-  <script src="/res/js/anvil-anchors.js" defer></script>
   <script src="/res/js/anvil-pagerail.js" defer></script>
   <script src="/res/js/anvil-analytics.js" defer></script>
 </head>
@@ -73,19 +71,662 @@
       calls in place of the prompt.
     </p>
 
-    <nav class="cards section" id="server-cards" aria-label="Servers"></nav>
+    <!-- The server cards, the server sections, the page rail, and the
+         permalinks are static HTML. No script builds them.
+         To add or remove a tool: add or remove one <tr> in the table of
+         its category. Then correct the tool count on the card of its
+         server. The count reads "5 tools", or "4 tools, 3 enabled" when
+         some tools are denied. A tool counts as enabled when its
+         permission is allow or ask, so a permission change can also
+         change the enabled number.
+         A category where every tool is denied sits below the
+         "Not in use" heading. Its heading is an <h4>, and its table
+         sits in a closed <details>. Correct the number in the
+         "Show N denied tools" label when its table changes. A category
+         that becomes fully denied moves below "Not in use", and loses
+         its permalink and its page rail entry. A category that gets an
+         enabled tool moves back above it, as an <h3> with both.
+         To add a server or a category: add the heading with its id and
+         its permalink, and add one page rail entry. An <h4> gets no
+         permalink and no page rail entry. A new server also gets one
+         card. -->
+    <nav class="cards section" aria-label="Servers">
+      <a class="nav-card" href="#atlassian">
+        <p class="card-title">atlassian<span class="arrow" aria-hidden="true">&rarr;</span></p>
+        <p class="card-desc">Read and search Jira and Confluence through Atlassian MCP.</p>
+        <p class="card-meta">293 tools, 59 enabled</p>
+      </a>
+      <a class="nav-card" href="#aws-knowledge-mcp-server">
+        <p class="card-title">aws-knowledge-mcp-server<span class="arrow" aria-hidden="true">&rarr;</span></p>
+        <p class="card-desc">Managed remote MCP for up-to-date AWS docs, skills, and regional-availability knowledge.</p>
+        <p class="card-meta">5 tools</p>
+      </a>
+      <a class="nav-card" href="#context7">
+        <p class="card-title">context7<span class="arrow" aria-hidden="true">&rarr;</span></p>
+        <p class="card-desc">Up-to-date library and framework docs for LLMs, from Upstash Context7.</p>
+        <p class="card-meta">2 tools</p>
+      </a>
+      <a class="nav-card" href="#drawio">
+        <p class="card-title">drawio<span class="arrow" aria-hidden="true">&rarr;</span></p>
+        <p class="card-desc">Ask for a diagram and get one that you can edit in draw.io.</p>
+        <p class="card-meta">4 tools</p>
+      </a>
+      <a class="nav-card" href="#exa">
+        <p class="card-title">exa<span class="arrow" aria-hidden="true">&rarr;</span></p>
+        <p class="card-desc">Web search and full page text for AI agents, from Exa.</p>
+        <p class="card-meta">4 tools, 3 enabled</p>
+      </a>
+      <a class="nav-card" href="#grep">
+        <p class="card-title">grep<span class="arrow" aria-hidden="true">&rarr;</span></p>
+        <p class="card-desc">Search public GitHub repos for literal code patterns with grep.app.</p>
+        <p class="card-meta">1 tool</p>
+      </a>
+      <a class="nav-card" href="#schema-store">
+        <p class="card-title">schema-store<span class="arrow" aria-hidden="true">&rarr;</span></p>
+        <p class="card-desc">Search and fetch the JSON schemas behind editor autocomplete, from SchemaStore.org.</p>
+        <p class="card-meta">3 tools</p>
+      </a>
+    </nav>
 
     <div class="withpagerail">
-      <nav class="pagerail" id="page-rail" aria-label="On this page" data-pagerail="auto">
+      <nav class="pagerail" id="page-rail" aria-label="On this page">
         <p class="pagerail-title">On this page</p>
-        <ul><li><a class="totop" href="#top">MCP</a></li></ul>
+        <ul>
+          <li><a class="totop" href="#top">MCP</a></li>
+          <li><a href="#atlassian">atlassian</a></li>
+          <li><a class="sub" href="#atlassian-platform">Platform</a></li>
+          <li><a class="sub" href="#atlassian-jira">Jira</a></li>
+          <li><a class="sub" href="#atlassian-confluence">Confluence</a></li>
+          <li><a class="sub" href="#atlassian-not-in-use">Not in use</a></li>
+          <li><a href="#aws-knowledge-mcp-server">aws-knowledge-mcp-server</a></li>
+          <li><a href="#context7">context7</a></li>
+          <li><a href="#drawio">drawio</a></li>
+          <li><a href="#exa">exa</a></li>
+          <li><a href="#grep">grep</a></li>
+          <li><a href="#schema-store">schema-store</a></li>
+          <li class="ruled"><a href="#configuration">Configuration &middot; Claude</a></li>
+          <li><a href="#configuration-codex">Configuration &middot; Codex</a></li>
+        </ul>
       </nav>
 
       <div class="railed">
-    <div id="server-detail"></div>
+    <section class="section server">
+      <h2 id="atlassian">atlassian<a class="heading-anchor" href="#atlassian" aria-label="Link to this section">#</a></h2>
+      <p class="meta-row"><code>mcp__atlassian__</code><a href="https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/" target="_blank" rel="noopener noreferrer">Supported tools &nearr;</a></p>
+      <p>Connected through the v2 ?tools=all endpoint, which lists every tool by name, so each tool carries its own rule. These lists suit a single-user site. A team that uses sprints, releases, or other Atlassian apps must remove those tools from the deny list. The deny list covers the names on both Atlassian tool pages, and the two pages disagree, so some denied names may not exist on the live server.</p>
+      <h3 id="atlassian-platform">Platform<a class="heading-anchor" href="#atlassian-platform" aria-label="Link to this section">#</a></h3>
+      <table class="kv">
+        <caption class="visually-hidden">atlassian Platform tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>atlassianUserInfo</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Get the current authenticated user's account information.</td></tr>
+          <tr><td><code>getAccessibleAtlassianResources</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List all Atlassian sites and apps accessible to the authenticated user, including their cloudId values.</td></tr>
+          <tr><td><code>getContentFormatGuide</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Returns the rich-content authoring format guidance to support improved document formatting and whiteboard creation.</td></tr>
+          <tr><td><code>getMyWork</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List the signed-in user's recent Jira, Confluence, Goals, Projects, and Loom activity. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>search</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Semantic search across Jira, Confluence, and connected apps using natural language, through Rovo.</td></tr>
+          <tr><td><code>submitMcpFeedback</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Review and submit optional feedback about the Atlassian MCP server.</td></tr>
+        </tbody>
+      </table>
+      <h3 id="atlassian-jira">Jira<a class="heading-anchor" href="#atlassian-jira" aria-label="Link to this section">#</a></h3>
+      <table class="kv">
+        <caption class="visually-hidden">atlassian Jira tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>addOrEditJiraIssueComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Add a comment, or edit an existing one.</td></tr>
+          <tr><td><code>addOrEditJiraIssueWorklog</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Log time on a work item, or edit an existing worklog.</td></tr>
+          <tr><td><code>convertJiraIssueHierarchy</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Convert a work item into a sub-task under a parent, or a sub-task back into a standard work item, with preview steps before the change is made.</td></tr>
+          <tr><td><code>createJiraBoard</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a company-managed board (scrum or kanban) from an existing filter.</td></tr>
+          <tr><td><code>createJiraIssue</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Create a new Jira work item.</td></tr>
+          <tr><td><code>createJiraIssueLink</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Create a link between two Jira work items.</td></tr>
+          <tr><td><code>createJiraIssueRemoteIssueLink</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Create a web link on a work item for a Confluence page or external URL.</td></tr>
+          <tr><td><code>createJiraProject</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a new Jira space from a space template.</td></tr>
+          <tr><td><code>deleteJiraComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Permanently delete a comment from an issue.</td></tr>
+          <tr><td><code>deleteJiraIssue</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Permanently delete an issue.</td></tr>
+          <tr><td><code>deleteJiraIssueAttachment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Permanently delete an attachment from an issue.</td></tr>
+          <tr><td><code>downloadJiraIssueAttachment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Get a short-lived download URL for an attachment and a local command to save the file.</td></tr>
+          <tr><td><code>editJiraEntityProperty</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Set a property in the key/value store on a work item, comment, worklog, dashboard item, or user.</td></tr>
+          <tr><td><code>editJiraIssue</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Edit an existing work item; only fields editable on that work item can be set.</td></tr>
+          <tr><td><code>getJiraBoardConfig</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A board's configuration: filter, column layout, and each column's mapped statuses.</td></tr>
+          <tr><td><code>getJiraBoardIssueData</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The work items on a board, its backlog, or both, with optional count and JQL filtering.</td></tr>
+          <tr><td><code>getJiraBoardSprintData</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Resolve a board plus its sprint data in one call; defaults to the active sprint.</td></tr>
+          <tr><td><code>getJiraCurrentUser</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Details for the current Jira user.</td></tr>
+          <tr><td><code>getJiraEntityProperty</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Read a property from the key/value store on a work item, comment, worklog, dashboard item, or user.</td></tr>
+          <tr><td><code>getJiraIssue</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Get a Jira work item by ID or key.</td></tr>
+          <tr><td><code>getJiraIssueTypeMetaWithFields</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Schema and field metadata for a specific work item type in a project, for creating work items with correct fields.</td></tr>
+          <tr><td><code>getJiraProjectVersionRelatedWork</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Related work links (evidence) on a space version (release).</td></tr>
+          <tr><td><code>getJiraProjectVersions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A space&rsquo;s releases/versions, or a single version.</td></tr>
+          <tr><td><code>getJiraScreen</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Inspect a company-managed Create, View, or Edit screen: its tabs, fields, the fields that can be added, and where it is used.</td></tr>
+          <tr><td><code>getJiraUser</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Retrieves a Jira user's profile by account ID.</td></tr>
+          <tr><td><code>getJiraWorkflowEditorLink</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a link that opens the Jira workflow editor with a requested workflow change pre-filled for review; nothing is applied.</td></tr>
+          <tr><td><code>getJiraWorkflows</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Read a space's workflows in full: every status, every transition, and the rules that gate each one.</td></tr>
+          <tr><td><code>listJiraBoards</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Lists boards visible to the current user.</td></tr>
+          <tr><td><code>listJiraBoardSprints</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Sprints from a board, optionally filtered to active, future, or closed.</td></tr>
+          <tr><td><code>listJiraDashboards</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Dashboards visible to the current user, for discovery and linking workflows.</td></tr>
+          <tr><td><code>listJiraFilters</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search saved filters visible to the current user, returning IDs and JQL.</td></tr>
+          <tr><td><code>listJiraIssueAssignableUsers</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List users assignable to a Jira space or work item.</td></tr>
+          <tr><td><code>listJiraIssueChangelogs</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>A work item&rsquo;s field-change history, paginated oldest-first.</td></tr>
+          <tr><td><code>listJiraIssueComments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Paginated comments for a Jira work item.</td></tr>
+          <tr><td><code>listJiraIssueLinkTypes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Available work item link types in Jira.</td></tr>
+          <tr><td><code>listJiraIssueRemoteIssueLinks</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Remote links associated with a Jira work item.</td></tr>
+          <tr><td><code>listJiraIssueTransitions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Available workflow transitions for a Jira work item.</td></tr>
+          <tr><td><code>listJiraIssueWorklogs</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Paginated worklogs (logged time) for a Jira work item.</td></tr>
+          <tr><td><code>listJiraProjectComponents</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Components in a space, with IDs, names, work item counts, and ownership details.</td></tr>
+          <tr><td><code>listJiraProjectIssueTypesMetadata</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>All work item types available in a Jira space.</td></tr>
+          <tr><td><code>listJiraProjects</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Get Jira spaces visible to the current user.</td></tr>
+          <tr><td><code>listJiraStatuses</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List of statuses a Jira work item can be in.</td></tr>
+          <tr><td><code>lookupJiraAccountId</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Look up a Jira user account ID by display name or email.</td></tr>
+          <tr><td><code>manageJiraProjectVersion</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create, update, release, or archive a space version (release or fix version).</td></tr>
+          <tr><td><code>manageJiraProjectVersionRelatedWork</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create or update related work links on a space version.</td></tr>
+          <tr><td><code>manageJiraSprint</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create, populate, start, update, or close a sprint.</td></tr>
+          <tr><td><code>searchJiraIssuesUsingJql</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Search Jira work items using JQL.</td></tr>
+          <tr><td><code>transitionJiraIssue</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Transition a work item to a new status, and/or assign it to a sprint or backlog.</td></tr>
+          <tr><td><code>updateJiraProject</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update settings on an existing space.</td></tr>
+          <tr><td><code>updateJiraScreen</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add existing fields to, or reorder fields on, a company-managed screen.</td></tr>
+          <tr><td><code>uploadAttachmentToJiraIssue</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Attach a local file to a work item.</td></tr>
+          <tr><td><code>watchJiraIssue</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Watch or unwatch a work item.</td></tr>
+        </tbody>
+      </table>
+      <h3 id="atlassian-confluence">Confluence<a class="heading-anchor" href="#atlassian-confluence" aria-label="Link to this section">#</a></h3>
+      <table class="kv">
+        <caption class="visually-hidden">atlassian Confluence tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>addConfluenceContentPermissions</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add content-level permission grants, preserving existing grants for other principals.</td></tr>
+          <tr><td><code>addConfluenceContentSuggestions</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add suggested edits to a page, live doc, or blog post, for people to accept or discard.</td></tr>
+          <tr><td><code>addConfluenceReaction</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add an emoji reaction to Confluence content.</td></tr>
+          <tr><td><code>addLabelsToConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Add labels to any content.</td></tr>
+          <tr><td><code>archiveConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Archive a single content entity.</td></tr>
+          <tr><td><code>completeConfluenceTask</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Marks an action item on a page as done.</td></tr>
+          <tr><td><code>convertConfluenceContentMode</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Convert a page or live doc between classic page mode and live-doc mode.</td></tr>
+          <tr><td><code>copyConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Copy a page, whiteboard, database, folder, or embed to a new parent.</td></tr>
+          <tr><td><code>createConfluenceAttachment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Prepare an attachment upload and return a local curl command.</td></tr>
+          <tr><td><code>createConfluenceComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create or reply to a footer or inline comment on a page or blog post.</td></tr>
+          <tr><td><code>createConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Create a page, blog post, live doc, whiteboard, database, embed, smart link, or folder.</td></tr>
+          <tr><td><code>createConfluenceInfographicForPage</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Generate an infographic image for a Confluence page.</td></tr>
+          <tr><td><code>createConfluenceMauiApp</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Generate an interactive visualization for a Confluence page.</td></tr>
+          <tr><td><code>createConfluenceSpace</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a space.</td></tr>
+          <tr><td><code>diffConfluenceContentVersions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>A unified diff between two versions of a page, live doc, or blog post.</td></tr>
+          <tr><td><code>disableConfluencePublicLink</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Disable the external public link for a page.</td></tr>
+          <tr><td><code>downloadConfluenceAttachment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>An attachment download URL plus a local curl command.</td></tr>
+          <tr><td><code>editConfluenceInfographicForPage</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Regenerate an existing infographic image on a Confluence page.</td></tr>
+          <tr><td><code>editConfluenceMauiApp</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Regenerate an existing interactive visualization on a Confluence page.</td></tr>
+          <tr><td><code>enableConfluencePublicLink</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Enable the external public link (anonymous share) for a page.</td></tr>
+          <tr><td><code>exportConfluenceContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Export content as PDF or Word and return a download link.</td></tr>
+          <tr><td><code>getConfluenceApproval</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a page's approval status, reviewers, progress, or history. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>getConfluenceAttachment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Attachment metadata by attachment ID.</td></tr>
+          <tr><td><code>getConfluenceComment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>A single comment by ID.</td></tr>
+          <tr><td><code>getConfluenceContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Read any Confluence content such as page, blog, live doc, comment, whiteboard, embed, database, or folder.</td></tr>
+          <tr><td><code>getConfluenceContentAnalytics</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List who viewed a page, live doc, or blog post, and when. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>getConfluenceContentAncestors</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List the ancestor chain (parent, grandparent, and up) of a Confluence content item. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>getConfluenceContentDescendants</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List descendants of a page, folder, whiteboard, database, embed, or slide, to a set depth. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>getConfluenceContentPermissions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The explicit content-level permission grants on a content entity, each pairing an operation with a principal.</td></tr>
+          <tr><td><code>getConfluenceContentRestrictionState</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>General access for a content entity: OPEN, EDIT_RESTRICTED, or fully restricted.</td></tr>
+          <tr><td><code>getConfluenceContentStatus</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Read the status badge of a Confluence page or blog post. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>getConfluenceContentSuggestions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List suggested edits on a page or blog post.</td></tr>
+          <tr><td><code>getConfluenceContentVersion</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>One historical version of a page, live doc, or blog post.</td></tr>
+          <tr><td><code>getConfluenceMauiApp</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Retrieve the source and metadata for a malleable UI (Maui) app owned by a Confluence page.</td></tr>
+          <tr><td><code>getConfluencePersonalSpace</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>The current user's personal space.</td></tr>
+          <tr><td><code>getConfluencePublicLinkStatus</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The external public-link (anonymous share) status of a page.</td></tr>
+          <tr><td><code>getConfluenceReactions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Emoji reactions on Confluence content.</td></tr>
+          <tr><td><code>getConfluenceSpace</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Retrieve a space by ID or key, including enabled content types, optional labels, and configured space instructions.</td></tr>
+          <tr><td><code>getConfluenceSpaceInstructions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>The space instructions configured for a space.</td></tr>
+          <tr><td><code>getConfluenceTask</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A single inline task by ID.</td></tr>
+          <tr><td><code>getConfluenceTemplate</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A template body.</td></tr>
+          <tr><td><code>listConfluenceAttachments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Attachment metadata for a content item.</td></tr>
+          <tr><td><code>listConfluenceComments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List comments on a page or blog post.</td></tr>
+          <tr><td><code>listConfluenceContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List content of one type within a single space.</td></tr>
+          <tr><td><code>listConfluenceContentVersions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Version history for a page, live doc, or blog post, newest first.</td></tr>
+          <tr><td><code>listConfluenceSpaces</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List spaces accessible to the caller.</td></tr>
+          <tr><td><code>listConfluenceTasks</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Inline tasks, optionally scoped to a page or blog post and filtered by status.</td></tr>
+          <tr><td><code>listConfluenceTemplates</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List templates and blueprints.</td></tr>
+          <tr><td><code>manageConfluenceApproval</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Request, decide, cancel, clear, or update a Confluence page approval. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>moveConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Move a page, whiteboard, database, folder, or embed to a new parent or sibling position.</td></tr>
+          <tr><td><code>removeConfluenceContentPermissions</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Remove content-level permission grants, optionally narrowed by operation, principal type, or principal.</td></tr>
+          <tr><td><code>removeConfluenceReaction</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Remove an emoji reaction from Confluence content.</td></tr>
+          <tr><td><code>reopenConfluenceTask</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Marks a completed action item as not done.</td></tr>
+          <tr><td><code>replaceConfluenceContentPermissions</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Replace all content-level permission grants with the supplied set.</td></tr>
+          <tr><td><code>resolveConfluenceAccessLink</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Resolve a Confluence access-link URL to its content ID. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>resolveConfluenceContentMacros</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Resolve supported macro wrappers into per-macro HTML as displayed in Confluence web.</td></tr>
+          <tr><td><code>restoreConfluenceContentVersion</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Restore an earlier version as a new latest version.</td></tr>
+          <tr><td><code>searchConfluence</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Search Confluence content with CQL.</td></tr>
+          <tr><td><code>setConfluenceContentRestrictionState</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Set the high-level restriction state for a content entity.</td></tr>
+          <tr><td><code>setConfluenceContentStatus</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Set the content state (status) of a page or blog post.</td></tr>
+          <tr><td><code>setConfluenceSpaceInstructions</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Set the space instructions for a space.</td></tr>
+          <tr><td><code>showConfluenceEditor</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>starConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Stars a page for the user.</td></tr>
+          <tr><td><code>starConfluenceSpace</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Stars a space for the user.</td></tr>
+          <tr><td><code>unarchiveConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Unarchive (restore) a single content entity.</td></tr>
+          <tr><td><code>unstarConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Removes a star from a page.</td></tr>
+          <tr><td><code>unstarConfluenceSpace</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Removes a star from a space.</td></tr>
+          <tr><td><code>unwatchConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Unsubscribes the user from updates on a page.</td></tr>
+          <tr><td><code>unwatchConfluenceLabel</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Unsubscribes the user from updates on a label.</td></tr>
+          <tr><td><code>unwatchConfluenceSpace</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Unsubscribes the user from updates in a space.</td></tr>
+          <tr><td><code>updateConfluenceComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update an existing footer or inline comment.</td></tr>
+          <tr><td><code>updateConfluenceCommentResolution</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Resolve or reopen a footer or inline comment.</td></tr>
+          <tr><td><code>updateConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Update docs, whiteboards, or databases, via full-body replacement or granular edits.</td></tr>
+          <tr><td><code>watchConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Subscribes the user to updates on a page.</td></tr>
+          <tr><td><code>watchConfluenceLabel</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Subscribes the user to updates on content carrying a label.</td></tr>
+          <tr><td><code>watchConfluenceSpace</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Subscribes the user to updates in a space.</td></tr>
+        </tbody>
+      </table>
+      <h3 id="atlassian-not-in-use">Not in use<a class="heading-anchor" href="#atlassian-not-in-use" aria-label="Link to this section">#</a></h3>
+      <h4 id="atlassian-bitbucket">Bitbucket</h4>
+      <p>Bitbucket is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 38 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Bitbucket tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>addBitbucketRepoPullRequestComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add a comment to a pull request.</td></tr>
+            <tr><td><code>approveBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Approve a pull request.</td></tr>
+            <tr><td><code>createBitbucketRepoBranch</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a branch.</td></tr>
+            <tr><td><code>createBitbucketRepoCommit</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a commit.</td></tr>
+            <tr><td><code>createBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a pull request.</td></tr>
+            <tr><td><code>createBitbucketRepoPullRequestTask</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a task on a pull request.</td></tr>
+            <tr><td><code>getBitbucketRepoBranch</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a branch.</td></tr>
+            <tr><td><code>getBitbucketRepoCommit</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a commit.</td></tr>
+            <tr><td><code>getBitbucketRepoCommitReport</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a code-insights report on a commit.</td></tr>
+            <tr><td><code>getBitbucketRepoCommitReportAnnotations</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The annotations of a commit report.</td></tr>
+            <tr><td><code>getBitbucketRepoDefaultReviewers</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The effective default reviewers for a repository.</td></tr>
+            <tr><td><code>getBitbucketRepoDeployment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a deployment.</td></tr>
+            <tr><td><code>getBitbucketRepoEnvironment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a deployment environment.</td></tr>
+            <tr><td><code>getBitbucketRepoFileContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get file or directory content.</td></tr>
+            <tr><td><code>getBitbucketRepoPipeline</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a pipeline.</td></tr>
+            <tr><td><code>getBitbucketRepoPipelineStep</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a pipeline step.</td></tr>
+            <tr><td><code>getBitbucketRepoPipelineStepLog</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The log of a pipeline step.</td></tr>
+            <tr><td><code>getBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a pull request.</td></tr>
+            <tr><td><code>getBitbucketRepoPullRequestDiff</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The diff of a pull request.</td></tr>
+            <tr><td><code>getBitbucketRepository</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a repository.</td></tr>
+            <tr><td><code>getBitbucketWorkspace</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a workspace.</td></tr>
+            <tr><td><code>listBitbucketRepoCommitReports</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List code-insights reports on a commit.</td></tr>
+            <tr><td><code>listBitbucketRepoDeployments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Deployments for a repository.</td></tr>
+            <tr><td><code>listBitbucketRepoEnvironments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Deployment environments for a repository.</td></tr>
+            <tr><td><code>listBitbucketRepoPipelines</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Pipelines for a repository.</td></tr>
+            <tr><td><code>listBitbucketRepoPipelineSteps</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The steps of a pipeline.</td></tr>
+            <tr><td><code>listBitbucketRepoPullRequestComments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Comments on a pull request.</td></tr>
+            <tr><td><code>listBitbucketRepoPullRequests</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List pull requests in a repository.</td></tr>
+            <tr><td><code>listBitbucketRepoPullRequestTasks</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The tasks on a pull request.</td></tr>
+            <tr><td><code>listBitbucketRepositories</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Repositories in a workspace.</td></tr>
+            <tr><td><code>listBitbucketWorkspaces</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Workspaces the user is a member of.</td></tr>
+            <tr><td><code>mergeBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Merge a pull request.</td></tr>
+            <tr><td><code>reopenBitbucketRepoPullRequestComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Reopen a resolved comment thread.</td></tr>
+            <tr><td><code>requestChangesOnBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Request changes on a pull request.</td></tr>
+            <tr><td><code>resolveBitbucketRepoPullRequestComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Resolve a comment thread on a pull request.</td></tr>
+            <tr><td><code>runBitbucketRepoPipeline</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Run a pipeline.</td></tr>
+            <tr><td><code>setBitbucketRepoPullRequestTaskState</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Resolve or reopen a pull request task.</td></tr>
+            <tr><td><code>updateBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update a pull request.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-jira-service-management">Jira Service Management</h4>
+      <p>Jira Service Management is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 16 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Jira Service Management tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>approveJsmRequestResolverPlans</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Approve reviewed Request Resolver plans for explicitly selected JSM requests.</td></tr>
+            <tr><td><code>createJsmRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a JSM customer request using an explicit service desk, request type, and request field values.</td></tr>
+            <tr><td><code>decideJsmRequestApproval</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Approve or decline a pending approval on a JSM request.</td></tr>
+            <tr><td><code>getJsmAgentAvailability</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Read Workforce Management agent availability for a JSM service project.</td></tr>
+            <tr><td><code>getJsmOpsAlerts</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get an operations alert by ID or alias, or search query.</td></tr>
+            <tr><td><code>getJsmOpsScheduleInfo</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List on-call schedules or get current/next responders.</td></tr>
+            <tr><td><code>getJsmOpsTeamInfo</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List operation teams and team details.</td></tr>
+            <tr><td><code>getJsmRequest</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Retrieve details and the current customer-facing state of a JSM request.</td></tr>
+            <tr><td><code>getJsmRequestActionMetadata</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Discover customer-visible transitions and optionally retrieve request-type field or approval metadata before a follow-up action.</td></tr>
+            <tr><td><code>getJsmRequestCreationOptions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List the service desk and request types available when preparing to create a JSM customer request.</td></tr>
+            <tr><td><code>getJsmRequestResolverPlans</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Retrieve Request Resolver plan status, readable steps, and runbook links for selected JSM requests.</td></tr>
+            <tr><td><code>getJsmRequestTypeFields</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Retrieve required fields, field IDs, and allowed values for a selected JSM request type.</td></tr>
+            <tr><td><code>searchJsmRequests</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search and triage caller-visible JSM requests using JQL, SLA, sentiment, and resolver-plan signals.</td></tr>
+            <tr><td><code>setJsmAgentAvailability</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Set an agent's Workforce Management availability to available or on break for a JSM service project.</td></tr>
+            <tr><td><code>transitionJsmRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Perform a customer/request-portal-visible transition on a JSM request.</td></tr>
+            <tr><td><code>updateJsmOpsAlert</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Perform alert actions, like acknowledge, unacknowledge, close, or escalate an alert.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-jira-align">Jira Align</h4>
+      <p>Jira Align is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 6 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Jira Align tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>createJiraAlignItem</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a Jira Align item using fields and requirements configured for its item type and portfolio.</td></tr>
+            <tr><td><code>describeJiraAlignItemType</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Discover valid fields, allowed values, required fields, and filtering capabilities for a Jira Align item type.</td></tr>
+            <tr><td><code>getJiraAlignItem</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a Jira Align item by its numeric ID and item type, with optional related-item expansion.</td></tr>
+            <tr><td><code>getJiraAlignTerminology</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get the organization's Jira Align terminology, including customized names for entities and fields.</td></tr>
+            <tr><td><code>listJiraAlignItems</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search and list Jira Align items by type using field selection, filters, ordering, expansion, and pagination.</td></tr>
+            <tr><td><code>updateJiraAlignItem</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update selected fields on an existing Jira Align item.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-loom">Loom</h4>
+      <p>Loom is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 13 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Loom tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>addLoomInteraction</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add a timestamped comment or emoji reaction to a Loom object.</td></tr>
+            <tr><td><code>createLoomObjectFolder</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a folder in the current workspace, optionally nested or in a space.</td></tr>
+            <tr><td><code>createLoomObjectUpload</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Start a direct upload from a local video file (step 1 of 2).</td></tr>
+            <tr><td><code>getLoomObjectsContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get one or more Loom objects by ARI, share URL, or embed URL, with requested metadata and content.</td></tr>
+            <tr><td><code>getLoomVideoDownloadUrl</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A time-limited signed URL to download the MP4 file itself.</td></tr>
+            <tr><td><code>listLoomObjectFolders</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List folders in the current workspace, optionally filtered by name, for moving Loom objects.</td></tr>
+            <tr><td><code>listLoomObjects</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Browse Loom objects you own, objects shared directly with you, or objects visible in your workspace.</td></tr>
+            <tr><td><code>moveLoomObjectToFolder</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Move a Loom video or meeting recording into a folder in the current workspace.</td></tr>
+            <tr><td><code>publishLoomObject</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Finalize and publish the uploaded Loom video after the direct upload completes (step 2 of 2).</td></tr>
+            <tr><td><code>recoverLoomVideo</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Re-process a video that failed to process or is stuck.</td></tr>
+            <tr><td><code>shareLoomObject</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Share a Loom object with specific Atlassian users and optionally include a message.</td></tr>
+            <tr><td><code>updateLoomObjectMetadata</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update a Loom object's title, description, or both.</td></tr>
+            <tr><td><code>updateLoomObjectVisibility</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Set a Loom object's visibility to OWNER, WORKSPACE, or PUBLIC.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-assets">Assets</h4>
+      <p>Assets is a Free plan app and is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 13 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Assets tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>getAssetsObject</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get an Assets object by ID from the selected site.</td></tr>
+            <tr><td><code>getAssetsObjectsById</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get one or more Assets objects by ID from the selected site.</td></tr>
+            <tr><td><code>getAssetsObjectSchema</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get one or more Assets object schemas by ID from the selected site.</td></tr>
+            <tr><td><code>getAssetsObjectType</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get one or more Assets object types by ID from the selected site.</td></tr>
+            <tr><td><code>getAssetsServiceObjectsById</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get one or more Assets service objects by ID from the selected site.</td></tr>
+            <tr><td><code>listAssetsObjectSchemas</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List all Assets object schemas in the selected site's workspace.</td></tr>
+            <tr><td><code>listAssetsObjectTypeAttributes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List attributes for one or more Assets object types in the selected site.</td></tr>
+            <tr><td><code>queryAssetsObjects</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Query Assets objects with generated AQL for one object type in the selected site.</td></tr>
+            <tr><td><code>queryAssetsObjectSchemaAttributes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Query attributes for one or more Assets object schemas in the selected site.</td></tr>
+            <tr><td><code>queryAssetsObjectsUsingAql</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Query Assets objects with raw or generated AQL in the selected site.</td></tr>
+            <tr><td><code>queryAssetsObjectTypes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Query Assets object types by schema in the selected site.</td></tr>
+            <tr><td><code>queryAssetsReferenceTypes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Query global or schema-scoped Assets reference types in the selected site.</td></tr>
+            <tr><td><code>searchAssetsObjects</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search Assets objects by name or query-builder filters in the selected site.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-teams">Teams</h4>
+      <p>Teams is a Free plan app and is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 4 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Teams tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>createTeam</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a team with MEMBER_INVITE or OPEN membership settings and up to 50 initial account IDs.</td></tr>
+            <tr><td><code>getTeam</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Core metadata for one team, with optional expansions for members and hierarchy.</td></tr>
+            <tr><td><code>searchTeams</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search teams by name with cursor pagination; expand: ["members"] adds a separately paginated member list.</td></tr>
+            <tr><td><code>updateTeam</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update a team.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-teamwork-graph">Teamwork Graph</h4>
+      <p>Teamwork Graph is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 11 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Teamwork Graph tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>addGraphContext</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add a Teamwork Graph relationship between two entities. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>addTeamworkGraphContext</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Adds a relationship between two objects in the Teamwork Graph.</td></tr>
+            <tr><td><code>getCollaborators</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Returns a person&rsquo;s strongest collaborators, ranked by collaboration score.</td></tr>
+            <tr><td><code>getGraphContext</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get connected Teamwork Graph context for an Atlassian entity. Up to 10 Rovo credits per call. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>getGraphObject</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get the full data for Teamwork Graph objects by ARI or URL. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>getPeopleInfo</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Resolve a person by name or email, or get several people by account ID.</td></tr>
+            <tr><td><code>getPullRequests</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Finds pull requests by person, reporting chain, role, state, and date, with optional detail hydration.</td></tr>
+            <tr><td><code>getTeamworkGraphContext</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Retrieves connected context from Teamwork Graph for any Atlassian entity.</td></tr>
+            <tr><td><code>getTeamworkGraphObject</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Fetches all available data for one or more objects (Atlassian or third-party) using their ARIs or URLs.</td></tr>
+            <tr><td><code>getWorkActivity</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Returns authored or explicitly selected activities for one or more people across supported work sources.</td></tr>
+            <tr><td><code>getWorkPortfolio</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Returns native and inferred projects, owned goals, and focus areas for one or more people, including their immediate reports by default.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-code-search">Code search</h4>
+      <p>Code search is not in use. Code lives on GitHub.</p>
+      <details class="disclosure">
+        <summary>Show 6 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Code search tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>diffCodeSymbols</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Given two commits, reports which parts of the code the change touches and everywhere else those parts are referenced.</td></tr>
+            <tr><td><code>getCodeFile</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Reads the full contents of one file in a connected repository at a specific commit.</td></tr>
+            <tr><td><code>getCodeSymbol</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Finds where a function, class, or variable is defined and everywhere it is used, including in other repositories.</td></tr>
+            <tr><td><code>listCodeDirectory</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Lists the files and subfolders under a path in a connected repository, page by page.</td></tr>
+            <tr><td><code>scanCodeRepo</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Lists a repository's file paths at a specific commit, without reading any file contents.</td></tr>
+            <tr><td><code>searchCode</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Searches source code across connected source-control providers, returning the files that match and the specific lines within them.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-goals">Goals</h4>
+      <p>Goals are not in use.</p>
+      <details class="disclosure">
+        <summary>Show 7 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Goals tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>addConnectionsToGoals</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add one type of connection to one or more goals.</td></tr>
+            <tr><td><code>createGoal</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a goal or success measure using an enabled goal type.</td></tr>
+            <tr><td><code>createGoalUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a progress update for an existing goal.</td></tr>
+            <tr><td><code>getGoal</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One goal by its exact ARI or key, with optional related details.</td></tr>
+            <tr><td><code>getGoalTypes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The goal types available in a site for creating goals and success measures.</td></tr>
+            <tr><td><code>getGoalUpdate</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One goal update by its exact ARI, with optional related details.</td></tr>
+            <tr><td><code>searchGoals</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Find goals by text and structured filters.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-projects">Projects</h4>
+      <p>Atlassian Home projects are not in use. Jira projects are in the Jira category.</p>
+      <details class="disclosure">
+        <summary>Show 6 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Projects tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>addConnectionsToProjects</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add one type of connection to one or more projects.</td></tr>
+            <tr><td><code>createProject</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create an Atlassian project.</td></tr>
+            <tr><td><code>createProjectUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a progress update for an existing project.</td></tr>
+            <tr><td><code>getProject</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One project by its exact ARI or key, with optional related details.</td></tr>
+            <tr><td><code>getProjectUpdate</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One project update by its exact ARI, with optional related details.</td></tr>
+            <tr><td><code>searchProjects</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Find projects by text and structured filters.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-focus">Focus</h4>
+      <p>Focus areas are not in use.</p>
+      <details class="disclosure">
+        <summary>Show 10 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Focus tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>createFocusArea</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a focus area in a workspace.</td></tr>
+            <tr><td><code>createFocusAreaStatusUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Post a status update recording a change to status and/or target date, with an optional progress summary.</td></tr>
+            <tr><td><code>getFocusArea</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A focus area by UUID, ARI, or page URL, with optional expansions.</td></tr>
+            <tr><td><code>getFocusAreaCustomFields</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The custom fields configured for focus areas in a workspace, with their types and select options.</td></tr>
+            <tr><td><code>getFocusAreaStatuses</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>getFocusAreaTypes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The configured focus-area type hierarchy for a workspace.</td></tr>
+            <tr><td><code>linkToFocusArea</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Link sub-focus areas to a focus area, one connection type per call.</td></tr>
+            <tr><td><code>manageStarred</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Star or unstar a focus area for the current user.</td></tr>
+            <tr><td><code>searchFocusAreas</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search focus areas by text and structured filters.</td></tr>
+            <tr><td><code>updateFocusArea</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update name, owner, start date, or description on an existing focus area.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-talent">Talent</h4>
+      <p>Talent is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 10 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Talent tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>createTalentSkill</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a skill in the skills hierarchy, optionally nested under a parent skill.</td></tr>
+            <tr><td><code>getTalentFields</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Discover the workspace's queryable fields, or resolve valid filter values for one field.</td></tr>
+            <tr><td><code>getTalentGroupMetrics</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Aggregate positions into counts grouped by up to four field IDs - headcount by country, status, level, job family, or manager.</td></tr>
+            <tr><td><code>getTalentPosition</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Read a single position by ARI, with its selected field values and optionally the worker filling it.</td></tr>
+            <tr><td><code>getTalentPositionsByEntity</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Positions attached to an entity - for example the direct reports of a manager position.</td></tr>
+            <tr><td><code>getTalentUser</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Resolve the calling user's own place in the workspace: their position entity ID, their manager's, and their role.</td></tr>
+            <tr><td><code>searchTalentPositions</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search positions by their own attributes using an RQL filter, paginated.</td></tr>
+            <tr><td><code>searchTalentSkillTaxonomy</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search the Talent skill taxonomy to resolve skills, specializations, and domains.</td></tr>
+            <tr><td><code>updateTalentPositionFocusAreaMappings</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Allocates a position to a focus area, or clears its allocation.</td></tr>
+            <tr><td><code>updateTalentWorkerSkillMappings</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Assign skills to a worker, or decline skills previously assigned to them.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-capacity-planning">Capacity Planning</h4>
+      <p>Capacity Planning is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 7 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Capacity Planning tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>createCapacityPlanNonProjectWork</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create non-project work.</td></tr>
+            <tr><td><code>getCapacityPlanAllocations</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get core data for capacity plan allocations.</td></tr>
+            <tr><td><code>listCapacityPlanNonProjectWork</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search a site's non-project work items, returning the ARI needed to allocate capacity to them.</td></tr>
+            <tr><td><code>searchCapacityPlanNonProjectWork</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search for non-project work.</td></tr>
+            <tr><td><code>updateCapacityPlanAllocation</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update capacity plan allocations.</td></tr>
+            <tr><td><code>updateCapacityPlanAllocations</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Allocate people to a single work item over one or more periods, in percentage, hours, or days. Re-running the same periods replaces those allocations, and a value of 0 clears a period.</td></tr>
+            <tr><td><code>updateCapacityPlanNonProjectWork</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update non-project work.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-insights">Insights</h4>
+      <p>Insights is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 5 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Insights tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>getInsightsResource</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get the full metadata for an Insights catalog resource by its ID or exact title.</td></tr>
+            <tr><td><code>getInsightsResourceLineage</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Trace upstream sources and downstream dependencies for an Insights resource, with optional depth limits in each direction.</td></tr>
+            <tr><td><code>queryInsightsAi</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Ask the Insights AI agent natural-language questions about your data, or continue an earlier analysis.</td></tr>
+            <tr><td><code>queryInsightsSql</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Run SQL against a connected Insights data source, under existing access controls.</td></tr>
+            <tr><td><code>searchInsightsResources</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search Insights catalog resources, including tables and related data assets, by keyword or partial name.</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h4 id="atlassian-artifacts">Artifacts</h4>
+      <p>Artifacts is a Free plan app and is not in use.</p>
+      <details class="disclosure">
+        <summary>Show 7 denied tools</summary>
+        <table class="kv">
+          <caption class="visually-hidden">atlassian Artifacts tools, with the type and permission each carries.</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>createArtifactsUpload</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Start an artifact upload and return a pre-signed upload URL. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>createArtifactThumbnailUpload</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Start a thumbnail upload for an artifact. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>getArtifact</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get metadata for an artifact by ID. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>listArtifacts</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List artifacts that the current user created. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>publishArtifact</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Finish an artifact upload and return its link. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>revokeArtifactShare</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Stop sharing an artifact with users, groups, or teams. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>shareArtifact</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Grant users, groups, or teams permission to view an artifact. Not in Atlassian's tool docs.</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="section server">
+      <h2 id="aws-knowledge-mcp-server">aws-knowledge-mcp-server<a class="heading-anchor" href="#aws-knowledge-mcp-server" aria-label="Link to this section">#</a></h2>
+      <p class="meta-row"><code>mcp__aws-knowledge-mcp-server__aws___</code><a href="https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server" target="_blank" rel="noopener noreferrer">Server docs &nearr;</a></p>
+      <p>A fully managed remote MCP server that provides up-to-date documentation, code samples, agent skills, knowledge about the regional availability of AWS APIs and CloudFormation resources, and other official AWS content.</p>
+      <table class="kv">
+        <caption class="visually-hidden">aws-knowledge-mcp-server tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>get_regional_availability</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Retrieve AWS regional availability information for Services, Features, SDK service APIs and CloudFormation resources</td></tr>
+          <tr><td><code>list_regions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Retrieve a list of all AWS regions, including their identifiers and names</td></tr>
+          <tr><td><code>read_documentation</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Retrieve and convert AWS documentation and Strands Agents (strandsagents.com) pages to markdown</td></tr>
+          <tr><td><code>retrieve_skill</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Retrieve an AWS agent skill that provides domain-specific expertise, workflows, and step-by-step procedures for AWS tasks</td></tr>
+          <tr><td><code>search_documentation</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Search across all AWS documentation, agent skills, and Strands Agents SDK docs with optional topic-based filtering for more targeted results</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section server">
+      <h2 id="context7">context7<a class="heading-anchor" href="#context7" aria-label="Link to this section">#</a></h2>
+      <p class="meta-row"><code>mcp__context7__</code><a href="https://github.com/upstash/context7#mcp-tools" target="_blank" rel="noopener noreferrer">MCP tools &nearr;</a></p>
+      <table class="kv">
+        <caption class="visually-hidden">context7 tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>query-docs</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Retrieve documentation for a library using a Context7-compatible library ID.</td></tr>
+          <tr><td><code>resolve-library-id</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Resolve a general library name into a Context7-compatible library ID.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section server">
+      <h2 id="drawio">drawio<a class="heading-anchor" href="#drawio" aria-label="Link to this section">#</a></h2>
+      <p class="meta-row"><code>mcp__drawio__</code><a href="https://www.drawio.com/docs/manual/generate/drawio-mcp-server/" target="_blank" rel="noopener noreferrer">Server docs &nearr;</a></p>
+      <p>The hosted draw.io MCP App Server. It needs no account and does not store diagrams. The server marks all four tools read-only. The diagram content goes to the draw.io server as the MCP request.</p>
+      <table class="kv">
+        <caption class="visually-hidden">drawio tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>create_diagram</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Turn draw.io XML, Mermaid, PlantUML, or CSV into an editable draw.io diagram and return it with an edit link.</td></tr>
+          <tr><td><code>create_semantic_diagram</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Fast mode. Lay out a described flowchart or swimlane diagram on the server.</td></tr>
+          <tr><td><code>get_drawio_reference</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Return the XML or Mermaid generation reference.</td></tr>
+          <tr><td><code>search_shapes</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Search the draw.io shape libraries by keyword, with a fallback to the draw.io icon service.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section server">
+      <h2 id="exa">exa<a class="heading-anchor" href="#exa" aria-label="Link to this section">#</a></h2>
+      <p class="meta-row"><code>mcp__exa__</code><a href="https://exa.ai/docs/get-started/exa-mcp" target="_blank" rel="noopener noreferrer">MCP docs &nearr;</a></p>
+      <p>The URL carries two parameters. The login flag signs in to Exa through OAuth, so usage bills to the Exa account. The tools list replaces the default tool set, so agent_run never loads. The deny rule also blocks it.</p>
+      <table class="kv">
+        <caption class="visually-hidden">exa tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>agent_run</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Run multi-step research, list-building, enrichment, and structured output.</td></tr>
+          <tr><td><code>web_fetch_exa</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Read a webpage's full content as clean markdown.</td></tr>
+          <tr><td><code>web_search_advanced_exa</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Advanced web search with full control over filters, domains, dates, and content options.</td></tr>
+          <tr><td><code>web_search_exa</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Search the web for any topic and get clean, ready-to-use content.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section server">
+      <h2 id="grep">grep<a class="heading-anchor" href="#grep" aria-label="Link to this section">#</a></h2>
+      <p class="meta-row"><code>mcp__grep__</code><a href="https://vercel.com/blog/grep-a-million-github-repositories-via-mcp" target="_blank" rel="noopener noreferrer">Announcement &nearr;</a></p>
+      <table class="kv">
+        <caption class="visually-hidden">grep tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>searchGitHub</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Find real-world code examples from over a million public GitHub repositories to help answer programming questions.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section server">
+      <h2 id="schema-store">schema-store<a class="heading-anchor" href="#schema-store" aria-label="Link to this section">#</a></h2>
+      <p class="meta-row"><code>mcp__schema-store__</code><a href="https://github.com/SchemaStore/schemastore#mcp-server" target="_blank" rel="noopener noreferrer">MCP server &nearr;</a></p>
+      <p>An MCP server for SchemaStore.org, the largest collection of independent JSON schemas, letting assistants and editors search, browse, and retrieve schemas from the catalog.</p>
+      <table class="kv">
+        <caption class="visually-hidden">schema-store tools, with the type and permission each carries.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>getSchema</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Get the full JSON Schema document for a schema by name, matching partial names case-insensitively.</td></tr>
+          <tr><td><code>listSchemas</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List schemas in the catalog with pagination, returning metadata only (name, description, url, fileMatch).</td></tr>
+          <tr><td><code>searchSchemas</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Search the catalog by name, description, or file pattern, ordered by relevance.</td></tr>
+        </tbody>
+      </table>
+    </section>
 
     <section class="section">
-      <h2 id="configuration" data-rail-ruled>Configuration &middot; Claude</h2>
+      <h2 id="configuration">Configuration &middot; Claude<a class="heading-anchor" href="#configuration" aria-label="Link to this section">#</a></h2>
       <p>Server registration lives in <code>~/.claude.json</code>; the permission
         allow-list lives in <code>~/.claude/settings.json</code>.</p>
 
@@ -423,7 +1064,7 @@
     </section>
 
     <section class="section">
-      <h2 id="configuration-codex">Configuration &middot; Codex</h2>
+      <h2 id="configuration-codex">Configuration &middot; Codex<a class="heading-anchor" href="#configuration-codex" aria-label="Link to this section">#</a></h2>
       <p>Codex keeps registration and permissions in one file,
         <code>~/.codex/config.toml</code>, instead of splitting them across two.
         Same seven servers, same URLs, same decisions. Claude's
@@ -831,497 +1472,5 @@ default_tools_approval_mode = "approve"</code></pre>
         <span class="creed-attr">- Peter Urda</span></p>
     </footer>
   </main>
-
-  <script>
-    // Each server carries its prefix, a reference link, and its full
-    // read / search tool table.
-    const SERVERS = [
-      {
-        id: "atlassian",
-        name: "atlassian",
-        blurb: "Read and search Jira and Confluence through Atlassian MCP.",
-        desc: "Connected through the v2 ?tools=all endpoint, which lists every tool by name, so each tool carries its own rule. These lists suit a single-user site. A team that uses sprints, releases, or other Atlassian apps must remove those tools from the deny list. The deny list covers the names on both Atlassian tool pages, and the two pages disagree, so some denied names may not exist on the live server.",
-        prefix: "mcp__atlassian__",
-        ref: { label: "Supported tools", url: "https://support.atlassian.com/atlassian-ai-gateway/docs/supported-tools/" },
-        categories: [
-          {
-            heading: "Platform",
-            tools: [
-              { name: "atlassianUserInfo", type: "read", permission: "allow", desc: "Get the current authenticated user's account information." },
-              { name: "getAccessibleAtlassianResources", type: "read", permission: "allow", desc: "List all Atlassian sites and apps accessible to the authenticated user, including their cloudId values." },
-              { name: "getContentFormatGuide", type: "read", permission: "allow", desc: "Returns the rich-content authoring format guidance to support improved document formatting and whiteboard creation." },
-              { name: "getMyWork", type: "read", permission: "allow", desc: "List the signed-in user's recent Jira, Confluence, Goals, Projects, and Loom activity. Not in Atlassian's tool docs." },
-              { name: "search", type: "search", permission: "allow", desc: "Semantic search across Jira, Confluence, and connected apps using natural language, through Rovo." },
-              { name: "submitMcpFeedback", type: "write", permission: "deny", desc: "Review and submit optional feedback about the Atlassian MCP server." },
-            ],
-          },
-          {
-            heading: "Jira",
-            tools: [
-              { name: "addOrEditJiraIssueComment", type: "write", permission: "ask", desc: "Add a comment, or edit an existing one." },
-              { name: "addOrEditJiraIssueWorklog", type: "write", permission: "deny", desc: "Log time on a work item, or edit an existing worklog." },
-              { name: "convertJiraIssueHierarchy", type: "write", permission: "deny", desc: "Convert a work item into a sub-task under a parent, or a sub-task back into a standard work item, with preview steps before the change is made." },
-              { name: "createJiraBoard", type: "write", permission: "deny", desc: "Create a company-managed board (scrum or kanban) from an existing filter." },
-              { name: "createJiraIssue", type: "write", permission: "ask", desc: "Create a new Jira work item." },
-              { name: "createJiraIssueLink", type: "write", permission: "ask", desc: "Create a link between two Jira work items." },
-              { name: "createJiraIssueRemoteIssueLink", type: "write", permission: "ask", desc: "Create a web link on a work item for a Confluence page or external URL." },
-              { name: "createJiraProject", type: "write", permission: "deny", desc: "Create a new Jira space from a space template." },
-              { name: "deleteJiraComment", type: "write", permission: "deny", desc: "Permanently delete a comment from an issue." },
-              { name: "deleteJiraIssue", type: "write", permission: "deny", desc: "Permanently delete an issue." },
-              { name: "deleteJiraIssueAttachment", type: "write", permission: "deny", desc: "Permanently delete an attachment from an issue." },
-              { name: "downloadJiraIssueAttachment", type: "read", permission: "allow", desc: "Get a short-lived download URL for an attachment and a local command to save the file." },
-              { name: "editJiraEntityProperty", type: "write", permission: "deny", desc: "Set a property in the key/value store on a work item, comment, worklog, dashboard item, or user." },
-              { name: "editJiraIssue", type: "write", permission: "ask", desc: "Edit an existing work item; only fields editable on that work item can be set." },
-              { name: "getJiraBoardConfig", type: "read", permission: "deny", desc: "A board's configuration: filter, column layout, and each column's mapped statuses." },
-              { name: "getJiraBoardIssueData", type: "read", permission: "deny", desc: "The work items on a board, its backlog, or both, with optional count and JQL filtering." },
-              { name: "getJiraBoardSprintData", type: "read", permission: "deny", desc: "Resolve a board plus its sprint data in one call; defaults to the active sprint." },
-              { name: "getJiraCurrentUser", type: "read", permission: "deny", desc: "Details for the current Jira user." },
-              { name: "getJiraEntityProperty", type: "read", permission: "deny", desc: "Read a property from the key/value store on a work item, comment, worklog, dashboard item, or user." },
-              { name: "getJiraIssue", type: "read", permission: "allow", desc: "Get a Jira work item by ID or key." },
-              { name: "getJiraIssueTypeMetaWithFields", type: "read", permission: "allow", desc: "Schema and field metadata for a specific work item type in a project, for creating work items with correct fields." },
-              { name: "getJiraProjectVersionRelatedWork", type: "read", permission: "deny", desc: "Related work links (evidence) on a space version (release)." },
-              { name: "getJiraProjectVersions", type: "read", permission: "deny", desc: "A space\u2019s releases/versions, or a single version." },
-              { name: "getJiraScreen", type: "read", permission: "deny", desc: "Inspect a company-managed Create, View, or Edit screen: its tabs, fields, the fields that can be added, and where it is used." },
-              { name: "getJiraUser", type: "read", permission: "deny", desc: "Retrieves a Jira user's profile by account ID." },
-              { name: "getJiraWorkflowEditorLink", type: "read", permission: "deny", desc: "Get a link that opens the Jira workflow editor with a requested workflow change pre-filled for review; nothing is applied." },
-              { name: "getJiraWorkflows", type: "read", permission: "deny", desc: "Read a space's workflows in full: every status, every transition, and the rules that gate each one." },
-              { name: "listJiraBoards", type: "read", permission: "deny", desc: "Lists boards visible to the current user." },
-              { name: "listJiraBoardSprints", type: "read", permission: "deny", desc: "Sprints from a board, optionally filtered to active, future, or closed." },
-              { name: "listJiraDashboards", type: "read", permission: "deny", desc: "Dashboards visible to the current user, for discovery and linking workflows." },
-              { name: "listJiraFilters", type: "read", permission: "deny", desc: "Search saved filters visible to the current user, returning IDs and JQL." },
-              { name: "listJiraIssueAssignableUsers", type: "read", permission: "deny", desc: "List users assignable to a Jira space or work item." },
-              { name: "listJiraIssueChangelogs", type: "read", permission: "allow", desc: "A work item\u2019s field-change history, paginated oldest-first." },
-              { name: "listJiraIssueComments", type: "read", permission: "allow", desc: "Paginated comments for a Jira work item." },
-              { name: "listJiraIssueLinkTypes", type: "read", permission: "allow", desc: "Available work item link types in Jira." },
-              { name: "listJiraIssueRemoteIssueLinks", type: "read", permission: "allow", desc: "Remote links associated with a Jira work item." },
-              { name: "listJiraIssueTransitions", type: "read", permission: "allow", desc: "Available workflow transitions for a Jira work item." },
-              { name: "listJiraIssueWorklogs", type: "read", permission: "deny", desc: "Paginated worklogs (logged time) for a Jira work item." },
-              { name: "listJiraProjectComponents", type: "read", permission: "deny", desc: "Components in a space, with IDs, names, work item counts, and ownership details." },
-              { name: "listJiraProjectIssueTypesMetadata", type: "read", permission: "allow", desc: "All work item types available in a Jira space." },
-              { name: "listJiraProjects", type: "read", permission: "allow", desc: "Get Jira spaces visible to the current user." },
-              { name: "listJiraStatuses", type: "read", permission: "allow", desc: "List of statuses a Jira work item can be in." },
-              { name: "lookupJiraAccountId", type: "read", permission: "allow", desc: "Look up a Jira user account ID by display name or email." },
-              { name: "manageJiraProjectVersion", type: "write", permission: "deny", desc: "Create, update, release, or archive a space version (release or fix version)." },
-              { name: "manageJiraProjectVersionRelatedWork", type: "write", permission: "deny", desc: "Create or update related work links on a space version." },
-              { name: "manageJiraSprint", type: "write", permission: "deny", desc: "Create, populate, start, update, or close a sprint." },
-              { name: "searchJiraIssuesUsingJql", type: "search", permission: "allow", desc: "Search Jira work items using JQL." },
-              { name: "transitionJiraIssue", type: "write", permission: "ask", desc: "Transition a work item to a new status, and/or assign it to a sprint or backlog." },
-              { name: "updateJiraProject", type: "write", permission: "deny", desc: "Update settings on an existing space." },
-              { name: "updateJiraScreen", type: "write", permission: "deny", desc: "Add existing fields to, or reorder fields on, a company-managed screen." },
-              { name: "uploadAttachmentToJiraIssue", type: "write", permission: "ask", desc: "Attach a local file to a work item." },
-              { name: "watchJiraIssue", type: "write", permission: "deny", desc: "Watch or unwatch a work item." },
-            ],
-          },
-          {
-            heading: "Confluence",
-            tools: [
-              { name: "addConfluenceContentPermissions", type: "write", permission: "deny", desc: "Add content-level permission grants, preserving existing grants for other principals." },
-              { name: "addConfluenceContentSuggestions", type: "write", permission: "deny", desc: "Add suggested edits to a page, live doc, or blog post, for people to accept or discard." },
-              { name: "addConfluenceReaction", type: "write", permission: "deny", desc: "Add an emoji reaction to Confluence content." },
-              { name: "addLabelsToConfluenceContent", type: "write", permission: "ask", desc: "Add labels to any content." },
-              { name: "archiveConfluenceContent", type: "write", permission: "ask", desc: "Archive a single content entity." },
-              { name: "completeConfluenceTask", type: "write", permission: "deny", desc: "Marks an action item on a page as done." },
-              { name: "convertConfluenceContentMode", type: "write", permission: "deny", desc: "Convert a page or live doc between classic page mode and live-doc mode." },
-              { name: "copyConfluenceContent", type: "write", permission: "ask", desc: "Copy a page, whiteboard, database, folder, or embed to a new parent." },
-              { name: "createConfluenceAttachment", type: "write", permission: "ask", desc: "Prepare an attachment upload and return a local curl command." },
-              { name: "createConfluenceComment", type: "write", permission: "deny", desc: "Create or reply to a footer or inline comment on a page or blog post." },
-              { name: "createConfluenceContent", type: "write", permission: "ask", desc: "Create a page, blog post, live doc, whiteboard, database, embed, smart link, or folder." },
-              { name: "createConfluenceInfographicForPage", type: "write", permission: "ask", desc: "Generate an infographic image for a Confluence page." },
-              { name: "createConfluenceMauiApp", type: "write", permission: "ask", desc: "Generate an interactive visualization for a Confluence page." },
-              { name: "createConfluenceSpace", type: "write", permission: "deny", desc: "Create a space." },
-              { name: "diffConfluenceContentVersions", type: "read", permission: "allow", desc: "A unified diff between two versions of a page, live doc, or blog post." },
-              { name: "disableConfluencePublicLink", type: "write", permission: "deny", desc: "Disable the external public link for a page." },
-              { name: "downloadConfluenceAttachment", type: "read", permission: "allow", desc: "An attachment download URL plus a local curl command." },
-              { name: "editConfluenceInfographicForPage", type: "write", permission: "ask", desc: "Regenerate an existing infographic image on a Confluence page." },
-              { name: "editConfluenceMauiApp", type: "write", permission: "ask", desc: "Regenerate an existing interactive visualization on a Confluence page." },
-              { name: "enableConfluencePublicLink", type: "write", permission: "deny", desc: "Enable the external public link (anonymous share) for a page." },
-              { name: "exportConfluenceContent", type: "read", permission: "allow", desc: "Export content as PDF or Word and return a download link." },
-              { name: "getConfluenceApproval", type: "read", permission: "deny", desc: "Get a page's approval status, reviewers, progress, or history. Not in Atlassian's tool docs." },
-              { name: "getConfluenceAttachment", type: "read", permission: "allow", desc: "Attachment metadata by attachment ID." },
-              { name: "getConfluenceComment", type: "read", permission: "allow", desc: "A single comment by ID." },
-              { name: "getConfluenceContent", type: "read", permission: "allow", desc: "Read any Confluence content such as page, blog, live doc, comment, whiteboard, embed, database, or folder." },
-              { name: "getConfluenceContentAnalytics", type: "read", permission: "deny", desc: "List who viewed a page, live doc, or blog post, and when. Not in Atlassian's tool docs." },
-              { name: "getConfluenceContentAncestors", type: "read", permission: "allow", desc: "List the ancestor chain (parent, grandparent, and up) of a Confluence content item. Not in Atlassian's tool docs." },
-              { name: "getConfluenceContentDescendants", type: "read", permission: "allow", desc: "List descendants of a page, folder, whiteboard, database, embed, or slide, to a set depth. Not in Atlassian's tool docs." },
-              { name: "getConfluenceContentPermissions", type: "read", permission: "deny", desc: "The explicit content-level permission grants on a content entity, each pairing an operation with a principal." },
-              { name: "getConfluenceContentRestrictionState", type: "read", permission: "deny", desc: "General access for a content entity: OPEN, EDIT_RESTRICTED, or fully restricted." },
-              { name: "getConfluenceContentStatus", type: "read", permission: "allow", desc: "Read the status badge of a Confluence page or blog post. Not in Atlassian's tool docs." },
-              { name: "getConfluenceContentSuggestions", type: "read", permission: "deny", desc: "List suggested edits on a page or blog post." },
-              { name: "getConfluenceContentVersion", type: "read", permission: "allow", desc: "One historical version of a page, live doc, or blog post." },
-              { name: "getConfluenceMauiApp", type: "read", permission: "deny", desc: "Retrieve the source and metadata for a malleable UI (Maui) app owned by a Confluence page." },
-              { name: "getConfluencePersonalSpace", type: "read", permission: "allow", desc: "The current user's personal space." },
-              { name: "getConfluencePublicLinkStatus", type: "read", permission: "deny", desc: "The external public-link (anonymous share) status of a page." },
-              { name: "getConfluenceReactions", type: "read", permission: "deny", desc: "Emoji reactions on Confluence content." },
-              { name: "getConfluenceSpace", type: "read", permission: "allow", desc: "Retrieve a space by ID or key, including enabled content types, optional labels, and configured space instructions." },
-              { name: "getConfluenceSpaceInstructions", type: "read", permission: "allow", desc: "The space instructions configured for a space." },
-              { name: "getConfluenceTask", type: "read", permission: "deny", desc: "A single inline task by ID." },
-              { name: "getConfluenceTemplate", type: "read", permission: "deny", desc: "A template body." },
-              { name: "listConfluenceAttachments", type: "read", permission: "allow", desc: "Attachment metadata for a content item." },
-              { name: "listConfluenceComments", type: "read", permission: "allow", desc: "List comments on a page or blog post." },
-              { name: "listConfluenceContent", type: "read", permission: "allow", desc: "List content of one type within a single space." },
-              { name: "listConfluenceContentVersions", type: "read", permission: "allow", desc: "Version history for a page, live doc, or blog post, newest first." },
-              { name: "listConfluenceSpaces", type: "read", permission: "allow", desc: "List spaces accessible to the caller." },
-              { name: "listConfluenceTasks", type: "read", permission: "deny", desc: "Inline tasks, optionally scoped to a page or blog post and filtered by status." },
-              { name: "listConfluenceTemplates", type: "read", permission: "deny", desc: "List templates and blueprints." },
-              { name: "manageConfluenceApproval", type: "write", permission: "deny", desc: "Request, decide, cancel, clear, or update a Confluence page approval. Not in Atlassian's tool docs." },
-              { name: "moveConfluenceContent", type: "write", permission: "ask", desc: "Move a page, whiteboard, database, folder, or embed to a new parent or sibling position." },
-              { name: "removeConfluenceContentPermissions", type: "write", permission: "deny", desc: "Remove content-level permission grants, optionally narrowed by operation, principal type, or principal." },
-              { name: "removeConfluenceReaction", type: "write", permission: "deny", desc: "Remove an emoji reaction from Confluence content." },
-              { name: "reopenConfluenceTask", type: "write", permission: "deny", desc: "Marks a completed action item as not done." },
-              { name: "replaceConfluenceContentPermissions", type: "write", permission: "deny", desc: "Replace all content-level permission grants with the supplied set." },
-              { name: "resolveConfluenceAccessLink", type: "read", permission: "deny", desc: "Resolve a Confluence access-link URL to its content ID. Not in Atlassian's tool docs." },
-              { name: "resolveConfluenceContentMacros", type: "read", permission: "allow", desc: "Resolve supported macro wrappers into per-macro HTML as displayed in Confluence web." },
-              { name: "restoreConfluenceContentVersion", type: "write", permission: "ask", desc: "Restore an earlier version as a new latest version." },
-              { name: "searchConfluence", type: "search", permission: "allow", desc: "Search Confluence content with CQL." },
-              { name: "setConfluenceContentRestrictionState", type: "write", permission: "deny", desc: "Set the high-level restriction state for a content entity." },
-              { name: "setConfluenceContentStatus", type: "write", permission: "ask", desc: "Set the content state (status) of a page or blog post." },
-              { name: "setConfluenceSpaceInstructions", type: "write", permission: "deny", desc: "Set the space instructions for a space." },
-              { name: "showConfluenceEditor", type: "read", permission: "deny", desc: "Not in Atlassian's tool docs." },
-              { name: "starConfluenceContent", type: "write", permission: "deny", desc: "Stars a page for the user." },
-              { name: "starConfluenceSpace", type: "write", permission: "deny", desc: "Stars a space for the user." },
-              { name: "unarchiveConfluenceContent", type: "write", permission: "ask", desc: "Unarchive (restore) a single content entity." },
-              { name: "unstarConfluenceContent", type: "write", permission: "deny", desc: "Removes a star from a page." },
-              { name: "unstarConfluenceSpace", type: "write", permission: "deny", desc: "Removes a star from a space." },
-              { name: "unwatchConfluenceContent", type: "write", permission: "deny", desc: "Unsubscribes the user from updates on a page." },
-              { name: "unwatchConfluenceLabel", type: "write", permission: "deny", desc: "Unsubscribes the user from updates on a label." },
-              { name: "unwatchConfluenceSpace", type: "write", permission: "deny", desc: "Unsubscribes the user from updates in a space." },
-              { name: "updateConfluenceComment", type: "write", permission: "deny", desc: "Update an existing footer or inline comment." },
-              { name: "updateConfluenceCommentResolution", type: "write", permission: "deny", desc: "Resolve or reopen a footer or inline comment." },
-              { name: "updateConfluenceContent", type: "write", permission: "ask", desc: "Update docs, whiteboards, or databases, via full-body replacement or granular edits." },
-              { name: "watchConfluenceContent", type: "write", permission: "deny", desc: "Subscribes the user to updates on a page." },
-              { name: "watchConfluenceLabel", type: "write", permission: "deny", desc: "Subscribes the user to updates on content carrying a label." },
-              { name: "watchConfluenceSpace", type: "write", permission: "deny", desc: "Subscribes the user to updates in a space." },
-            ],
-          },
-          {
-            heading: "Bitbucket",
-            note: "Bitbucket is not in use.",
-            tools: [
-              { name: "addBitbucketRepoPullRequestComment", type: "write", permission: "deny", desc: "Add a comment to a pull request." },
-              { name: "approveBitbucketRepoPullRequest", type: "write", permission: "deny", desc: "Approve a pull request." },
-              { name: "createBitbucketRepoBranch", type: "write", permission: "deny", desc: "Create a branch." },
-              { name: "createBitbucketRepoCommit", type: "write", permission: "deny", desc: "Create a commit." },
-              { name: "createBitbucketRepoPullRequest", type: "write", permission: "deny", desc: "Create a pull request." },
-              { name: "createBitbucketRepoPullRequestTask", type: "write", permission: "deny", desc: "Create a task on a pull request." },
-              { name: "getBitbucketRepoBranch", type: "read", permission: "deny", desc: "Get a branch." },
-              { name: "getBitbucketRepoCommit", type: "read", permission: "deny", desc: "Get a commit." },
-              { name: "getBitbucketRepoCommitReport", type: "read", permission: "deny", desc: "Get a code-insights report on a commit." },
-              { name: "getBitbucketRepoCommitReportAnnotations", type: "read", permission: "deny", desc: "The annotations of a commit report." },
-              { name: "getBitbucketRepoDefaultReviewers", type: "read", permission: "deny", desc: "The effective default reviewers for a repository." },
-              { name: "getBitbucketRepoDeployment", type: "read", permission: "deny", desc: "Get a deployment." },
-              { name: "getBitbucketRepoEnvironment", type: "read", permission: "deny", desc: "Get a deployment environment." },
-              { name: "getBitbucketRepoFileContent", type: "read", permission: "deny", desc: "Get file or directory content." },
-              { name: "getBitbucketRepoPipeline", type: "read", permission: "deny", desc: "Get a pipeline." },
-              { name: "getBitbucketRepoPipelineStep", type: "read", permission: "deny", desc: "Get a pipeline step." },
-              { name: "getBitbucketRepoPipelineStepLog", type: "read", permission: "deny", desc: "The log of a pipeline step." },
-              { name: "getBitbucketRepoPullRequest", type: "read", permission: "deny", desc: "Get a pull request." },
-              { name: "getBitbucketRepoPullRequestDiff", type: "read", permission: "deny", desc: "The diff of a pull request." },
-              { name: "getBitbucketRepository", type: "read", permission: "deny", desc: "Get a repository." },
-              { name: "getBitbucketWorkspace", type: "read", permission: "deny", desc: "Get a workspace." },
-              { name: "listBitbucketRepoCommitReports", type: "read", permission: "deny", desc: "List code-insights reports on a commit." },
-              { name: "listBitbucketRepoDeployments", type: "read", permission: "deny", desc: "Deployments for a repository." },
-              { name: "listBitbucketRepoEnvironments", type: "read", permission: "deny", desc: "Deployment environments for a repository." },
-              { name: "listBitbucketRepoPipelines", type: "read", permission: "deny", desc: "Pipelines for a repository." },
-              { name: "listBitbucketRepoPipelineSteps", type: "read", permission: "deny", desc: "The steps of a pipeline." },
-              { name: "listBitbucketRepoPullRequestComments", type: "read", permission: "deny", desc: "Comments on a pull request." },
-              { name: "listBitbucketRepoPullRequests", type: "read", permission: "deny", desc: "List pull requests in a repository." },
-              { name: "listBitbucketRepoPullRequestTasks", type: "read", permission: "deny", desc: "The tasks on a pull request." },
-              { name: "listBitbucketRepositories", type: "read", permission: "deny", desc: "Repositories in a workspace." },
-              { name: "listBitbucketWorkspaces", type: "read", permission: "deny", desc: "Workspaces the user is a member of." },
-              { name: "mergeBitbucketRepoPullRequest", type: "write", permission: "deny", desc: "Merge a pull request." },
-              { name: "reopenBitbucketRepoPullRequestComment", type: "write", permission: "deny", desc: "Reopen a resolved comment thread." },
-              { name: "requestChangesOnBitbucketRepoPullRequest", type: "write", permission: "deny", desc: "Request changes on a pull request." },
-              { name: "resolveBitbucketRepoPullRequestComment", type: "write", permission: "deny", desc: "Resolve a comment thread on a pull request." },
-              { name: "runBitbucketRepoPipeline", type: "write", permission: "deny", desc: "Run a pipeline." },
-              { name: "setBitbucketRepoPullRequestTaskState", type: "write", permission: "deny", desc: "Resolve or reopen a pull request task." },
-              { name: "updateBitbucketRepoPullRequest", type: "write", permission: "deny", desc: "Update a pull request." },
-            ],
-          },
-          {
-            heading: "Jira Service Management",
-            note: "Jira Service Management is not in use.",
-            tools: [
-              { name: "approveJsmRequestResolverPlans", type: "write", permission: "deny", desc: "Approve reviewed Request Resolver plans for explicitly selected JSM requests." },
-              { name: "createJsmRequest", type: "write", permission: "deny", desc: "Create a JSM customer request using an explicit service desk, request type, and request field values." },
-              { name: "decideJsmRequestApproval", type: "write", permission: "deny", desc: "Approve or decline a pending approval on a JSM request." },
-              { name: "getJsmAgentAvailability", type: "read", permission: "deny", desc: "Read Workforce Management agent availability for a JSM service project." },
-              { name: "getJsmOpsAlerts", type: "read", permission: "deny", desc: "Get an operations alert by ID or alias, or search query." },
-              { name: "getJsmOpsScheduleInfo", type: "read", permission: "deny", desc: "List on-call schedules or get current/next responders." },
-              { name: "getJsmOpsTeamInfo", type: "read", permission: "deny", desc: "List operation teams and team details." },
-              { name: "getJsmRequest", type: "read", permission: "deny", desc: "Retrieve details and the current customer-facing state of a JSM request." },
-              { name: "getJsmRequestActionMetadata", type: "read", permission: "deny", desc: "Discover customer-visible transitions and optionally retrieve request-type field or approval metadata before a follow-up action." },
-              { name: "getJsmRequestCreationOptions", type: "read", permission: "deny", desc: "List the service desk and request types available when preparing to create a JSM customer request." },
-              { name: "getJsmRequestResolverPlans", type: "read", permission: "deny", desc: "Retrieve Request Resolver plan status, readable steps, and runbook links for selected JSM requests." },
-              { name: "getJsmRequestTypeFields", type: "read", permission: "deny", desc: "Retrieve required fields, field IDs, and allowed values for a selected JSM request type." },
-              { name: "searchJsmRequests", type: "search", permission: "deny", desc: "Search and triage caller-visible JSM requests using JQL, SLA, sentiment, and resolver-plan signals." },
-              { name: "setJsmAgentAvailability", type: "write", permission: "deny", desc: "Set an agent's Workforce Management availability to available or on break for a JSM service project." },
-              { name: "transitionJsmRequest", type: "write", permission: "deny", desc: "Perform a customer/request-portal-visible transition on a JSM request." },
-              { name: "updateJsmOpsAlert", type: "write", permission: "deny", desc: "Perform alert actions, like acknowledge, unacknowledge, close, or escalate an alert." },
-            ],
-          },
-          {
-            heading: "Jira Align",
-            note: "Jira Align is not in use.",
-            tools: [
-              { name: "createJiraAlignItem", type: "write", permission: "deny", desc: "Create a Jira Align item using fields and requirements configured for its item type and portfolio." },
-              { name: "describeJiraAlignItemType", type: "read", permission: "deny", desc: "Discover valid fields, allowed values, required fields, and filtering capabilities for a Jira Align item type." },
-              { name: "getJiraAlignItem", type: "read", permission: "deny", desc: "Get a Jira Align item by its numeric ID and item type, with optional related-item expansion." },
-              { name: "getJiraAlignTerminology", type: "read", permission: "deny", desc: "Get the organization's Jira Align terminology, including customized names for entities and fields." },
-              { name: "listJiraAlignItems", type: "read", permission: "deny", desc: "Search and list Jira Align items by type using field selection, filters, ordering, expansion, and pagination." },
-              { name: "updateJiraAlignItem", type: "write", permission: "deny", desc: "Update selected fields on an existing Jira Align item." },
-            ],
-          },
-          {
-            heading: "Loom",
-            note: "Loom is not in use.",
-            tools: [
-              { name: "addLoomInteraction", type: "write", permission: "deny", desc: "Add a timestamped comment or emoji reaction to a Loom object." },
-              { name: "createLoomObjectFolder", type: "write", permission: "deny", desc: "Create a folder in the current workspace, optionally nested or in a space." },
-              { name: "createLoomObjectUpload", type: "write", permission: "deny", desc: "Start a direct upload from a local video file (step 1 of 2)." },
-              { name: "getLoomObjectsContent", type: "read", permission: "deny", desc: "Get one or more Loom objects by ARI, share URL, or embed URL, with requested metadata and content." },
-              { name: "getLoomVideoDownloadUrl", type: "read", permission: "deny", desc: "A time-limited signed URL to download the MP4 file itself." },
-              { name: "listLoomObjectFolders", type: "read", permission: "deny", desc: "List folders in the current workspace, optionally filtered by name, for moving Loom objects." },
-              { name: "listLoomObjects", type: "read", permission: "deny", desc: "Browse Loom objects you own, objects shared directly with you, or objects visible in your workspace." },
-              { name: "moveLoomObjectToFolder", type: "write", permission: "deny", desc: "Move a Loom video or meeting recording into a folder in the current workspace." },
-              { name: "publishLoomObject", type: "write", permission: "deny", desc: "Finalize and publish the uploaded Loom video after the direct upload completes (step 2 of 2)." },
-              { name: "recoverLoomVideo", type: "write", permission: "deny", desc: "Re-process a video that failed to process or is stuck." },
-              { name: "shareLoomObject", type: "write", permission: "deny", desc: "Share a Loom object with specific Atlassian users and optionally include a message." },
-              { name: "updateLoomObjectMetadata", type: "write", permission: "deny", desc: "Update a Loom object's title, description, or both." },
-              { name: "updateLoomObjectVisibility", type: "write", permission: "deny", desc: "Set a Loom object's visibility to OWNER, WORKSPACE, or PUBLIC." },
-            ],
-          },
-          {
-            heading: "Assets",
-            note: "Assets is a Free plan app and is not in use.",
-            tools: [
-              { name: "getAssetsObject", type: "read", permission: "deny", desc: "Get an Assets object by ID from the selected site." },
-              { name: "getAssetsObjectsById", type: "read", permission: "deny", desc: "Get one or more Assets objects by ID from the selected site." },
-              { name: "getAssetsObjectSchema", type: "read", permission: "deny", desc: "Get one or more Assets object schemas by ID from the selected site." },
-              { name: "getAssetsObjectType", type: "read", permission: "deny", desc: "Get one or more Assets object types by ID from the selected site." },
-              { name: "getAssetsServiceObjectsById", type: "read", permission: "deny", desc: "Get one or more Assets service objects by ID from the selected site." },
-              { name: "listAssetsObjectSchemas", type: "read", permission: "deny", desc: "List all Assets object schemas in the selected site's workspace." },
-              { name: "listAssetsObjectTypeAttributes", type: "read", permission: "deny", desc: "List attributes for one or more Assets object types in the selected site." },
-              { name: "queryAssetsObjects", type: "read", permission: "deny", desc: "Query Assets objects with generated AQL for one object type in the selected site." },
-              { name: "queryAssetsObjectSchemaAttributes", type: "read", permission: "deny", desc: "Query attributes for one or more Assets object schemas in the selected site." },
-              { name: "queryAssetsObjectsUsingAql", type: "read", permission: "deny", desc: "Query Assets objects with raw or generated AQL in the selected site." },
-              { name: "queryAssetsObjectTypes", type: "read", permission: "deny", desc: "Query Assets object types by schema in the selected site." },
-              { name: "queryAssetsReferenceTypes", type: "read", permission: "deny", desc: "Query global or schema-scoped Assets reference types in the selected site." },
-              { name: "searchAssetsObjects", type: "search", permission: "deny", desc: "Search Assets objects by name or query-builder filters in the selected site." },
-            ],
-          },
-          {
-            heading: "Teams",
-            note: "Teams is a Free plan app and is not in use.",
-            tools: [
-              { name: "createTeam", type: "write", permission: "deny", desc: "Create a team with MEMBER_INVITE or OPEN membership settings and up to 50 initial account IDs." },
-              { name: "getTeam", type: "read", permission: "deny", desc: "Core metadata for one team, with optional expansions for members and hierarchy." },
-              { name: "searchTeams", type: "search", permission: "deny", desc: "Search teams by name with cursor pagination; expand: [\"members\"] adds a separately paginated member list." },
-              { name: "updateTeam", type: "write", permission: "deny", desc: "Update a team." },
-            ],
-          },
-          {
-            heading: "Teamwork Graph",
-            note: "Teamwork Graph is not in use.",
-            tools: [
-              { name: "addGraphContext", type: "write", permission: "deny", desc: "Add a Teamwork Graph relationship between two entities. Not in Atlassian's tool docs." },
-              { name: "addTeamworkGraphContext", type: "write", permission: "deny", desc: "Adds a relationship between two objects in the Teamwork Graph." },
-              { name: "getCollaborators", type: "read", permission: "deny", desc: "Returns a person\u2019s strongest collaborators, ranked by collaboration score." },
-              { name: "getGraphContext", type: "read", permission: "deny", desc: "Get connected Teamwork Graph context for an Atlassian entity. Up to 10 Rovo credits per call. Not in Atlassian's tool docs." },
-              { name: "getGraphObject", type: "read", permission: "deny", desc: "Get the full data for Teamwork Graph objects by ARI or URL. Not in Atlassian's tool docs." },
-              { name: "getPeopleInfo", type: "read", permission: "deny", desc: "Resolve a person by name or email, or get several people by account ID." },
-              { name: "getPullRequests", type: "read", permission: "deny", desc: "Finds pull requests by person, reporting chain, role, state, and date, with optional detail hydration." },
-              { name: "getTeamworkGraphContext", type: "read", permission: "deny", desc: "Retrieves connected context from Teamwork Graph for any Atlassian entity." },
-              { name: "getTeamworkGraphObject", type: "read", permission: "deny", desc: "Fetches all available data for one or more objects (Atlassian or third-party) using their ARIs or URLs." },
-              { name: "getWorkActivity", type: "read", permission: "deny", desc: "Returns authored or explicitly selected activities for one or more people across supported work sources." },
-              { name: "getWorkPortfolio", type: "read", permission: "deny", desc: "Returns native and inferred projects, owned goals, and focus areas for one or more people, including their immediate reports by default." },
-            ],
-          },
-          {
-            heading: "Code search",
-            note: "Code search is not in use. Code lives on GitHub.",
-            tools: [
-              { name: "diffCodeSymbols", type: "read", permission: "deny", desc: "Given two commits, reports which parts of the code the change touches and everywhere else those parts are referenced." },
-              { name: "getCodeFile", type: "read", permission: "deny", desc: "Reads the full contents of one file in a connected repository at a specific commit." },
-              { name: "getCodeSymbol", type: "read", permission: "deny", desc: "Finds where a function, class, or variable is defined and everywhere it is used, including in other repositories." },
-              { name: "listCodeDirectory", type: "read", permission: "deny", desc: "Lists the files and subfolders under a path in a connected repository, page by page." },
-              { name: "scanCodeRepo", type: "read", permission: "deny", desc: "Lists a repository's file paths at a specific commit, without reading any file contents." },
-              { name: "searchCode", type: "search", permission: "deny", desc: "Searches source code across connected source-control providers, returning the files that match and the specific lines within them." },
-            ],
-          },
-          {
-            heading: "Goals",
-            note: "Goals are not in use.",
-            tools: [
-              { name: "addConnectionsToGoals", type: "write", permission: "deny", desc: "Add one type of connection to one or more goals." },
-              { name: "createGoal", type: "write", permission: "deny", desc: "Create a goal or success measure using an enabled goal type." },
-              { name: "createGoalUpdate", type: "write", permission: "deny", desc: "Create a progress update for an existing goal." },
-              { name: "getGoal", type: "read", permission: "deny", desc: "One goal by its exact ARI or key, with optional related details." },
-              { name: "getGoalTypes", type: "read", permission: "deny", desc: "The goal types available in a site for creating goals and success measures." },
-              { name: "getGoalUpdate", type: "read", permission: "deny", desc: "One goal update by its exact ARI, with optional related details." },
-              { name: "searchGoals", type: "search", permission: "deny", desc: "Find goals by text and structured filters." },
-            ],
-          },
-          {
-            heading: "Projects",
-            note: "Atlassian Home projects are not in use. Jira projects are in the Jira category.",
-            tools: [
-              { name: "addConnectionsToProjects", type: "write", permission: "deny", desc: "Add one type of connection to one or more projects." },
-              { name: "createProject", type: "write", permission: "deny", desc: "Create an Atlassian project." },
-              { name: "createProjectUpdate", type: "write", permission: "deny", desc: "Create a progress update for an existing project." },
-              { name: "getProject", type: "read", permission: "deny", desc: "One project by its exact ARI or key, with optional related details." },
-              { name: "getProjectUpdate", type: "read", permission: "deny", desc: "One project update by its exact ARI, with optional related details." },
-              { name: "searchProjects", type: "search", permission: "deny", desc: "Find projects by text and structured filters." },
-            ],
-          },
-          {
-            heading: "Focus",
-            note: "Focus areas are not in use.",
-            tools: [
-              { name: "createFocusArea", type: "write", permission: "deny", desc: "Create a focus area in a workspace." },
-              { name: "createFocusAreaStatusUpdate", type: "write", permission: "deny", desc: "Post a status update recording a change to status and/or target date, with an optional progress summary." },
-              { name: "getFocusArea", type: "read", permission: "deny", desc: "A focus area by UUID, ARI, or page URL, with optional expansions." },
-              { name: "getFocusAreaCustomFields", type: "read", permission: "deny", desc: "The custom fields configured for focus areas in a workspace, with their types and select options." },
-              { name: "getFocusAreaStatuses", type: "read", permission: "deny", desc: "Not in Atlassian's tool docs." },
-              { name: "getFocusAreaTypes", type: "read", permission: "deny", desc: "The configured focus-area type hierarchy for a workspace." },
-              { name: "linkToFocusArea", type: "write", permission: "deny", desc: "Link sub-focus areas to a focus area, one connection type per call." },
-              { name: "manageStarred", type: "write", permission: "deny", desc: "Star or unstar a focus area for the current user." },
-              { name: "searchFocusAreas", type: "search", permission: "deny", desc: "Search focus areas by text and structured filters." },
-              { name: "updateFocusArea", type: "write", permission: "deny", desc: "Update name, owner, start date, or description on an existing focus area." },
-            ],
-          },
-          {
-            heading: "Talent",
-            note: "Talent is not in use.",
-            tools: [
-              { name: "createTalentSkill", type: "write", permission: "deny", desc: "Create a skill in the skills hierarchy, optionally nested under a parent skill." },
-              { name: "getTalentFields", type: "read", permission: "deny", desc: "Discover the workspace's queryable fields, or resolve valid filter values for one field." },
-              { name: "getTalentGroupMetrics", type: "read", permission: "deny", desc: "Aggregate positions into counts grouped by up to four field IDs - headcount by country, status, level, job family, or manager." },
-              { name: "getTalentPosition", type: "read", permission: "deny", desc: "Read a single position by ARI, with its selected field values and optionally the worker filling it." },
-              { name: "getTalentPositionsByEntity", type: "read", permission: "deny", desc: "Positions attached to an entity - for example the direct reports of a manager position." },
-              { name: "getTalentUser", type: "read", permission: "deny", desc: "Resolve the calling user's own place in the workspace: their position entity ID, their manager's, and their role." },
-              { name: "searchTalentPositions", type: "search", permission: "deny", desc: "Search positions by their own attributes using an RQL filter, paginated." },
-              { name: "searchTalentSkillTaxonomy", type: "search", permission: "deny", desc: "Search the Talent skill taxonomy to resolve skills, specializations, and domains." },
-              { name: "updateTalentPositionFocusAreaMappings", type: "write", permission: "deny", desc: "Allocates a position to a focus area, or clears its allocation." },
-              { name: "updateTalentWorkerSkillMappings", type: "write", permission: "deny", desc: "Assign skills to a worker, or decline skills previously assigned to them." },
-            ],
-          },
-          {
-            heading: "Capacity Planning",
-            note: "Capacity Planning is not in use.",
-            tools: [
-              { name: "createCapacityPlanNonProjectWork", type: "write", permission: "deny", desc: "Create non-project work." },
-              { name: "getCapacityPlanAllocations", type: "read", permission: "deny", desc: "Get core data for capacity plan allocations." },
-              { name: "listCapacityPlanNonProjectWork", type: "read", permission: "deny", desc: "Search a site's non-project work items, returning the ARI needed to allocate capacity to them." },
-              { name: "searchCapacityPlanNonProjectWork", type: "search", permission: "deny", desc: "Search for non-project work." },
-              { name: "updateCapacityPlanAllocation", type: "write", permission: "deny", desc: "Update capacity plan allocations." },
-              { name: "updateCapacityPlanAllocations", type: "write", permission: "deny", desc: "Allocate people to a single work item over one or more periods, in percentage, hours, or days. Re-running the same periods replaces those allocations, and a value of 0 clears a period." },
-              { name: "updateCapacityPlanNonProjectWork", type: "write", permission: "deny", desc: "Update non-project work." },
-            ],
-          },
-          {
-            heading: "Insights",
-            note: "Insights is not in use.",
-            tools: [
-              { name: "getInsightsResource", type: "read", permission: "deny", desc: "Get the full metadata for an Insights catalog resource by its ID or exact title." },
-              { name: "getInsightsResourceLineage", type: "read", permission: "deny", desc: "Trace upstream sources and downstream dependencies for an Insights resource, with optional depth limits in each direction." },
-              { name: "queryInsightsAi", type: "read", permission: "deny", desc: "Ask the Insights AI agent natural-language questions about your data, or continue an earlier analysis." },
-              { name: "queryInsightsSql", type: "read", permission: "deny", desc: "Run SQL against a connected Insights data source, under existing access controls." },
-              { name: "searchInsightsResources", type: "search", permission: "deny", desc: "Search Insights catalog resources, including tables and related data assets, by keyword or partial name." },
-            ],
-          },
-          {
-            heading: "Artifacts",
-            note: "Artifacts is a Free plan app and is not in use.",
-            tools: [
-              { name: "createArtifactsUpload", type: "write", permission: "deny", desc: "Start an artifact upload and return a pre-signed upload URL. Not in Atlassian's tool docs." },
-              { name: "createArtifactThumbnailUpload", type: "write", permission: "deny", desc: "Start a thumbnail upload for an artifact. Not in Atlassian's tool docs." },
-              { name: "getArtifact", type: "read", permission: "deny", desc: "Get metadata for an artifact by ID. Not in Atlassian's tool docs." },
-              { name: "listArtifacts", type: "read", permission: "deny", desc: "List artifacts that the current user created. Not in Atlassian's tool docs." },
-              { name: "publishArtifact", type: "write", permission: "deny", desc: "Finish an artifact upload and return its link. Not in Atlassian's tool docs." },
-              { name: "revokeArtifactShare", type: "write", permission: "deny", desc: "Stop sharing an artifact with users, groups, or teams. Not in Atlassian's tool docs." },
-              { name: "shareArtifact", type: "write", permission: "deny", desc: "Grant users, groups, or teams permission to view an artifact. Not in Atlassian's tool docs." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "aws-knowledge-mcp-server",
-        name: "aws-knowledge-mcp-server",
-        blurb: "Managed remote MCP for up-to-date AWS docs, skills, and regional-availability knowledge.",
-        desc: "A fully managed remote MCP server that provides up-to-date documentation, code samples, agent skills, knowledge about the regional availability of AWS APIs and CloudFormation resources, and other official AWS content.",
-        prefix: "mcp__aws-knowledge-mcp-server__aws___",
-        ref: { label: "Server docs", url: "https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server" },
-        tools: [
-          { name: "get_regional_availability", type: "read", permission: "allow", desc: "Retrieve AWS regional availability information for Services, Features, SDK service APIs and CloudFormation resources" },
-          { name: "list_regions", type: "read", permission: "allow", desc: "Retrieve a list of all AWS regions, including their identifiers and names" },
-          { name: "read_documentation", type: "read", permission: "allow", desc: "Retrieve and convert AWS documentation and Strands Agents (strandsagents.com) pages to markdown" },
-          { name: "retrieve_skill", type: "read", permission: "allow", desc: "Retrieve an AWS agent skill that provides domain-specific expertise, workflows, and step-by-step procedures for AWS tasks" },
-          { name: "search_documentation", type: "search", permission: "allow", desc: "Search across all AWS documentation, agent skills, and Strands Agents SDK docs with optional topic-based filtering for more targeted results" },
-        ],
-      },
-      {
-        id: "context7",
-        name: "context7",
-        blurb: "Up-to-date library and framework docs for LLMs, from Upstash Context7.",
-        prefix: "mcp__context7__",
-        ref: { label: "MCP tools", url: "https://github.com/upstash/context7#mcp-tools" },
-        tools: [
-          { name: "query-docs", type: "search", permission: "allow", desc: "Retrieve documentation for a library using a Context7-compatible library ID." },
-          { name: "resolve-library-id", type: "search", permission: "allow", desc: "Resolve a general library name into a Context7-compatible library ID." },
-        ],
-      },
-      {
-        id: "drawio",
-        name: "drawio",
-        blurb: "Ask for a diagram and get one that you can edit in draw.io.",
-        desc: "The hosted draw.io MCP App Server. It needs no account and does not store diagrams. The server marks all four tools read-only. The diagram content goes to the draw.io server as the MCP request.",
-        prefix: "mcp__drawio__",
-        ref: { label: "Server docs", url: "https://www.drawio.com/docs/manual/generate/drawio-mcp-server/" },
-        tools: [
-          { name: "create_diagram", type: "read", permission: "allow", desc: "Turn draw.io XML, Mermaid, PlantUML, or CSV into an editable draw.io diagram and return it with an edit link." },
-          { name: "create_semantic_diagram", type: "read", permission: "allow", desc: "Fast mode. Lay out a described flowchart or swimlane diagram on the server." },
-          { name: "get_drawio_reference", type: "read", permission: "allow", desc: "Return the XML or Mermaid generation reference." },
-          { name: "search_shapes", type: "search", permission: "allow", desc: "Search the draw.io shape libraries by keyword, with a fallback to the draw.io icon service." },
-        ],
-      },
-      {
-        id: "exa",
-        name: "exa",
-        blurb: "Web search and full page text for AI agents, from Exa.",
-        desc: "The URL carries two parameters. The login flag signs in to Exa through OAuth, so usage bills to the Exa account. The tools list replaces the default tool set, so agent_run never loads. The deny rule also blocks it.",
-        prefix: "mcp__exa__",
-        ref: { label: "MCP docs", url: "https://exa.ai/docs/get-started/exa-mcp" },
-        tools: [
-          { name: "agent_run", type: "search", permission: "deny", desc: "Run multi-step research, list-building, enrichment, and structured output." },
-          { name: "web_fetch_exa", type: "read", permission: "allow", desc: "Read a webpage's full content as clean markdown." },
-          { name: "web_search_advanced_exa", type: "search", permission: "allow", desc: "Advanced web search with full control over filters, domains, dates, and content options." },
-          { name: "web_search_exa", type: "search", permission: "allow", desc: "Search the web for any topic and get clean, ready-to-use content." },
-        ],
-      },
-      {
-        id: "grep",
-        name: "grep",
-        blurb: "Search public GitHub repos for literal code patterns with grep.app.",
-        prefix: "mcp__grep__",
-        ref: { label: "Announcement", url: "https://vercel.com/blog/grep-a-million-github-repositories-via-mcp" },
-        tools: [
-          { name: "searchGitHub", type: "search", permission: "allow", desc: "Find real-world code examples from over a million public GitHub repositories to help answer programming questions." },
-        ],
-      },
-      {
-        id: "schema-store",
-        name: "schema-store",
-        blurb: "Search and fetch the JSON schemas behind editor autocomplete, from SchemaStore.org.",
-        desc: "An MCP server for SchemaStore.org, the largest collection of independent JSON schemas, letting assistants and editors search, browse, and retrieve schemas from the catalog.",
-        prefix: "mcp__schema-store__",
-        ref: { label: "MCP server", url: "https://github.com/SchemaStore/schemastore#mcp-server" },
-        tools: [
-          { name: "getSchema", type: "read", permission: "allow", desc: "Get the full JSON Schema document for a schema by name, matching partial names case-insensitively." },
-          { name: "listSchemas", type: "read", permission: "allow", desc: "List schemas in the catalog with pagination, returning metadata only (name, description, url, fileMatch)." },
-          { name: "searchSchemas", type: "search", permission: "allow", desc: "Search the catalog by name, description, or file pattern, ordered by relevance." },
-        ],
-      },
-    ];
-  </script>
 </body>
 </html>
