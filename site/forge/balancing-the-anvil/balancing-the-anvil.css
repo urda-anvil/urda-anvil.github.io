@@ -6,6 +6,11 @@
 /* ---- table header alignment ---- */
 .datatable thead th { text-align: center; }
 
+/* ---- vendor column ---- */
+/* Every table on this page opens on a Vendor column. It is 120px wide here,
+   not core's shared 190px, so the stacked tables line up on one divider. */
+.datatable thead th.rowlabel-col { width: 120px; }
+
 /* ---- cost comparison table ---- */
 /* A "ladder" table: tiers across the top, vendors down the side. Each vendor
    row merges the tiers a plan covers into a single span, so the row reads as a
@@ -25,17 +30,18 @@
    from tier to tier, so a row for either carried no ladder signal. */
 /* Seven tiers have to fit the 1032px .wrap content box (1080px max-width less
    24px padding each side, see anvil-core.css .wrap). Two overrides buy the
-   room, both scoped to .compare so Add-ons keeps core's defaults:
+   room:
 
-   1. The rowlabel drops from core's shared 190px to 120px. The widest label,
-      "Anthropic", is 9 characters of mono at 14px (~78px) plus 26px left and
-      14px right padding, ~118px, so 120px still clears it.
+   1. The rowlabel drops from core's shared 190px to 120px, by the vendor
+      column rule above. The widest label, "Anthropic", is 9 characters of
+      mono at 14px (~78px) plus 26px left and 14px right padding, ~118px, so
+      120px still clears it.
    2. Cell padding drops from 14px to 10px a side, returning 8px per column.
+      This one is scoped to .compare, so Add-ons keeps core's padding.
 
    Together: (1032 - 120) / 7 = 130px per tier, less 20px padding = 110px of
    text. That clears the longest plan label, "ChatGPT Pro 200" (15 characters
    at ~6.9px, ~103px), so it stays on one line instead of wrapping. */
-.datatable.compare thead th.rowlabel-col { width: 120px; }
 .datatable.compare tbody td { padding-left: 10px; padding-right: 10px; }
 .datatable.compare { min-width: 1030px; }
 .datatable.compare tbody td { text-align: center; white-space: nowrap; }
@@ -87,7 +93,6 @@
    min-width: 120px rowlabel + 3 columns. The budget is 240px for the Plan
    column and 120px for each figure column, so 120 + 240 + 2 * 120 = 600px. */
 .datatable.addons { min-width: 600px; }
-.datatable.addons thead th.rowlabel-col { width: 120px; }
 .datatable.addons tbody td { text-align: center; }
 /* Renewal prices form one plan with aligned year and price lines. */
 .datatable.addons .renewal-stack { display: grid; gap: 8px; }
@@ -95,7 +100,6 @@
 .plan-notes { display: grid; gap: 12px; }
 .pricing-sources-wrap { width: fit-content; max-width: 100%; }
 .datatable.pricing-sources { width: auto; min-width: 0; table-layout: auto; }
-.datatable.pricing-sources thead th.rowlabel-col { width: 120px; }
 .datatable.pricing-sources thead th { text-align: left; }
 .datatable.pricing-sources a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -106,7 +110,6 @@
    The Plan column uses 260px to keep the plan and renewal year together.
    At 890px, the vendor uses 120px and the remaining columns use 170px each. */
 .datatable.picked { min-width: 890px; }
-.datatable.picked thead th.rowlabel-col { width: 120px; }
 .datatable.picked thead th:nth-child(2) { width: 260px; }
 .datatable.picked tbody td:first-of-type { white-space: nowrap; }
 .datatable.picked tbody td { text-align: center; }
