@@ -147,7 +147,7 @@ The public Cloudflare beacon token lives in `anvil-analytics.js` and nowhere els
 A page that loads the script sends a beacon:
 
 ```html
-<script src="res/js/anvil-analytics.js" defer></script>
+<script src="/res/js/anvil-analytics.js" defer></script>
 ```
 
 Omit the script when analytics is unwanted.
