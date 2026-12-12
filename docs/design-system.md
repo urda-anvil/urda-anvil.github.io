@@ -13,14 +13,13 @@ Load only the optional scripts that a page needs.
 | ----------------------- | ------------------------------------------------------ |
 | `css/anvil-core.css`    | Shared tokens, layout, typography, and components      |
 | `js/anvil-pagerail.js`  | Scroll tracking for page outlines                      |
-| `js/anvil-content.js`   | Lazy plain-text disclosure content                     |
 | `js/prism.js`           | Vendored highlighting and copy controls                |
 | `js/anvil-copy.js`      | Copy button for `pre.codeblock` on pages without Prism |
 | `js/anvil-analytics.js` | Optional analytics for anvil.urda.com                  |
 
 The core CSS does not fetch fonts, images, or other stylesheets.
 The scripts use classic script tags, so they also work without a module server.
-Load them with `defer`, after any page renderer that creates their target elements.
+Load them with `defer`.
 
 ```html
 <link rel="stylesheet" href="/res/css/anvil-core.css">
@@ -33,7 +32,7 @@ They do not observe later application mutations.
 
 Copy core assets from the same reviewed commit.
 Record that commit in the consumer repository's existing vendor documentation.
-Sync a script together with the stylesheet when the script uses new classes, such as `anvil-content.js` and `.disclosure`.
+Sync a script together with the stylesheet when the script uses new classes.
 Do not copy page riders as core assets.
 
 ## Ownership and cascade
@@ -126,16 +125,14 @@ Use `language-none` for plain text.
 Add `.compact` to place the toolbar beside a short code block.
 Set `data-toolbar-order="copy-to-clipboard"` when no language label is needed.
 
-Load `anvil-content.js` for a disclosure that fetches its source on first open:
+A `.disclosure` holds its content as static HTML:
 
 ```html
-<details class="disclosure" data-src="raw/example.md">
+<details class="disclosure">
   <summary>Show the document</summary>
-  <pre class="codeblock" data-toolbar-order="copy-to-clipboard"><code>Open <a href="raw/example.md">the source file</a> if the document does not load.</code></pre>
+  <pre class="codeblock" data-toolbar-order="copy-to-clipboard"><code class="language-none">The document text.</code></pre>
 </details>
 ```
-
-A failed fetch retains the fallback link.
 
 Keep Prism grammars and plugins at the same version when you update the bundle.
 Add a styleguide sample for each new grammar.

@@ -20,7 +20,6 @@
   <link rel="stylesheet" href="/res/css/anvil-core.css">
   <link rel="stylesheet" href="/styleguide/styleguide.css">
   <script src="/res/js/prism.js" defer></script>
-  <script src="/res/js/anvil-content.js" defer></script>
   <script src="/res/js/anvil-pagerail.js" defer></script>
   <script src="/res/js/anvil-analytics.js" defer></script>
 </head>
@@ -449,10 +448,11 @@ enabled_tools = [
     <section class="section" data-core-demo>
       <h2 id="disclosures">Disclosures<a class="heading-anchor" href="#disclosures" aria-label="Link to this section">#</a></h2>
       <p>A <code>.disclosure</code> uses native details and summary elements.
-        The optional content script loads plain text when the reader opens the panel.</p>
-      <details class="disclosure" data-src="/forge/rules/raw/ste.md">
-        <summary>Show a Markdown document</summary>
-        <pre class="codeblock" data-toolbar-order="copy-to-clipboard"><code>Open <a href="/forge/rules/raw/ste.md">the source file</a> if the document does not load.</code></pre>
+        The panel content is static HTML.</p>
+      <details class="disclosure">
+        <summary>Show a document</summary>
+        <pre class="codeblock" data-toolbar-order="copy-to-clipboard"><code class="language-none">The panel holds this text in the page.
+The reader opens the panel to read it.</code></pre>
       </details>
     </section>
 

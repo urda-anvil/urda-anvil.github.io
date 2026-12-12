@@ -590,7 +590,6 @@
     background: none;
   }
   .disclosure .codeblock code { white-space: pre-wrap; color: var(--muted); }
-  .disclosure .codeblock .md-heading { color: var(--ember); font-weight: 600; }
 
   /* ---- Chip ---- */
   h2 .chip { margin-left: 10px; vertical-align: middle; }

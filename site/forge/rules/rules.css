@@ -1,6 +1,6 @@
 /* Rules page. Each rule is one .rule section: a one-line summary with a
    load chip, the raw URL, notes, and the full text in a collapsed
-   <details> that fetches the raw file when opened. */
+   <details>. That text is a copy of the raw file. */
 
 .load-chip.always { --chip: var(--sl-green); }
 .load-chip.ondemand { --chip: var(--sl-blue); }
