@@ -14,7 +14,6 @@ Load only the optional scripts that a page needs.
 | `css/anvil-core.css`    | Shared tokens, layout, typography, and components      |
 | `js/anvil-pagerail.js`  | Scroll tracking for page outlines                      |
 | `js/prism.js`           | Vendored highlighting and copy controls                |
-| `js/anvil-copy.js`      | Copy button for `pre.codeblock` on pages without Prism |
 | `js/anvil-analytics.js` | Optional analytics for anvil.urda.com                  |
 
 The core CSS does not fetch fonts, images, or other stylesheets.
@@ -34,6 +33,10 @@ Copy core assets from the same reviewed commit.
 Record that commit in the consumer repository's existing vendor documentation.
 Sync a script together with the stylesheet when the script uses new classes.
 Do not copy page riders as core assets.
+
+The Forged Status Line site copies `anvil-core.css` and adds its own Copy button with `copy.js`.
+That button uses these core selectors: `.code-toolbar`, `.toolbar`, `.toolbar-item`, `.copy-to-clipboard-button` with `[data-copy-state]`, and `.visually-hidden`.
+Do not rename or remove them without a change to that site.
 
 ## Ownership and cascade
 
