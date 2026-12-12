@@ -629,6 +629,9 @@
     text-transform: uppercase;
     color: var(--bg);
   }
+  /* A ribbon after the first one gets more space above it than below it, so
+     it sits with its own groups. */
+  .bm-vendor:not(:first-child) { margin-top: 24px; }
   /* The permalink sits on the fill, so it takes the text color. */
   .bm-vendor .heading-anchor,
   .bm-vendor .heading-anchor:hover { color: inherit; }
