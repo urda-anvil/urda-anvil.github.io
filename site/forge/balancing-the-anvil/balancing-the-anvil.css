@@ -61,8 +61,9 @@
 /* yearly sits under the monthly, same muted weight as the rest of the table */
 .datatable.compare td .yr { display: block; margin-top: 1px; }
 .datatable.compare td .per { color: var(--muted); }             /* the /yr and /mo suffixes, dimmed so the numbers read first */
-/* step edge: a 3px vendor-colored left border (color set inline) on the cell
-   where a plan upgrades, marking exactly where the ladder steps up */
+/* step edge: a 3px vendor-colored left border on the cell where a plan
+   upgrades, marking exactly where the ladder steps up. The group class on
+   the row, such as g-anthropic, sets the color through --mk. */
 .datatable.compare td.step { border-left: 3px solid var(--mk, var(--border)); }
 /* single totals row: effective (blended) monthly leads, exact yearly on the
    line beneath, both carried at the row's bold ink weight */
