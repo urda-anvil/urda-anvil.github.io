@@ -48,22 +48,22 @@
         <p class="pagerail-title">On this page</p>
         <ul>
           <li><a class="totop" href="#top">Bookmarks</a></li>
-          <li><a href="#anthropic">Anthropic</a></li>
+          <li><a class="ribbon g-anthropic" href="#anthropic">Anthropic</a></li>
           <li><a class="sub dotted" href="#claude" style="--rail: var(--sl-red)">Claude</a></li>
           <li><a class="sub dotted" href="#claude-code" style="--rail: var(--sl-yellow)">Claude Code</a></li>
           <li><a class="sub dotted" href="#claude-code-docs" style="--rail: var(--sl-green)">Claude Code - Docs</a></li>
           <li><a class="sub dotted" href="#claude-models" style="--rail: var(--sl-cyan)">Claude Models</a></li>
           <li><a class="sub dotted" href="#claude-platform-docs" style="--rail: var(--sl-blue)">Claude Platform Docs</a></li>
-          <li><a href="#openai">OpenAI</a></li>
+          <li><a class="ribbon g-openai" href="#openai">OpenAI</a></li>
           <li><a class="sub dotted" href="#codex" style="--rail: var(--sl-red)">Codex</a></li>
           <li><a class="sub dotted" href="#codex-docs" style="--rail: var(--sl-yellow)">Codex Docs</a></li>
           <li><a class="sub dotted" href="#openai-platform-docs" style="--rail: var(--sl-green)">OpenAI Platform Docs</a></li>
-          <li><a href="#google">Google</a></li>
+          <li><a class="ribbon g-google" href="#google">Google</a></li>
           <li><a class="sub dotted" href="#gemini" style="--rail: var(--sl-cyan)">Gemini</a></li>
           <li><a class="sub dotted" href="#gemini-api-docs" style="--rail: var(--sl-blue)">Gemini API Docs</a></li>
           <li><a class="sub dotted" href="#antigravity" style="--rail: var(--sl-red)">Antigravity</a></li>
           <li><a class="sub dotted" href="#antigravity-docs" style="--rail: var(--sl-yellow)">Antigravity Docs</a></li>
-          <li><a href="#jetbrains">JetBrains</a></li>
+          <li><a class="ribbon g-jetbrains" href="#jetbrains">JetBrains</a></li>
           <li><a class="sub dotted" href="#junie-docs" style="--rail: var(--sl-green)">Junie Docs</a></li>
         </ul>
       </nav>
@@ -71,7 +71,12 @@
            permalink, and one rail entry. The section and the rail entry carry
            the same accent. Accents follow one cycle in page order, the
            rainbow order: red, yellow, green, cyan, blue. The cycle does not
-           restart at a vendor, so no two groups in a row share an accent. -->
+           restart at a vendor, so no two groups in a row share an accent.
+           To add a vendor: add one <h2 class="bm-vendor"> with its g-* class,
+           its id, and its permalink, and one ribbon rail entry with the same
+           g-* class. A new vendor also needs a vendor rail token and a g-*
+           class in anvil-core.css. Without them, the ribbon falls back to
+           ember. -->
       <div class="bookmark-groups railed">
         <h2 class="bm-vendor g-anthropic" id="anthropic">Anthropic<a class="heading-anchor" href="#anthropic" aria-label="Link to this section">#</a></h2>
         <section class="bm-group" style="--rail: var(--sl-red)">

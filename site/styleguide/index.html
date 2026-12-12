@@ -333,6 +333,9 @@ enabled_tools = [
         <code>a.totop</code> in the first <code>li</code> sits above a divider, <code>a.sub</code>
         indents a child entry, <code>li.ruled</code> opens a new run, and <code>a.on</code> marks
         the section in view. <code>anvil-pagerail.js</code> sets <code>.on</code> as the reader scrolls.</p>
+      <p><code>a.dotted</code> adds a mark in the entry's <code>--rail</code> accent, and
+        <code>a.ribbon</code> fills a top-level entry with it. A <code>g-*</code> class or an
+        inline style supplies the accent. A current ribbon keeps its fill and shows a light line.</p>
       <nav class="pagerail demo-pagerail" aria-label="Page rail example">
         <p class="pagerail-title">On this page</p>
         <ul>
@@ -341,6 +344,8 @@ enabled_tools = [
           <li><a class="sub on" href="#chips" aria-current="true">Chips</a></li>
           <li><a class="sub" href="#rule">Rule</a></li>
           <li class="ruled"><a href="#data-table-reference">Data table: reference</a></li>
+          <li><a class="ribbon g-openai" href="#bookmark-directory">Bookmark directory</a></li>
+          <li><a class="sub dotted" href="#automatic-outline" style="--rail: var(--sl-green)">Automatic outline</a></li>
         </ul>
       </nav>
     </section>
@@ -454,10 +459,12 @@ enabled_tools = [
 
     <section class="section" data-core-demo>
       <h2 id="bookmark-directory">Bookmark directory</h2>
-      <p>The directory components accept ordinary links and shared accent tokens.</p>
-      <div class="bookmark-groups g-anthropic">
-        <h3 class="bm-vendor">Example group</h3>
-        <section class="bm-group">
+      <p>The directory components accept ordinary links and shared accent tokens.
+        <code>.bm-vendor</code> is a ribbon that takes its fill from <code>--rail</code>, and each
+        <code>.bm-group</code> takes its own <code>--rail</code> accent.</p>
+      <div class="bookmark-groups">
+        <h3 class="bm-vendor g-anthropic" id="bookmark-directory-vendor">Example vendor<a class="heading-anchor" href="#bookmark-directory-vendor" aria-label="Link to this section">#</a></h3>
+        <section class="bm-group" style="--rail: var(--sl-blue)">
           <h4 class="bm-group-title">Resources</h4>
           <ul class="bm-list">
             <li><a class="bm-row" href="/bookmarks/">

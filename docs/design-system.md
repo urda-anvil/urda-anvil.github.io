@@ -83,6 +83,10 @@ Give a scroll region an accessible label and `tabindex="0"` when needed.
 An authored `.pagerail` can contain ordinary fragment links.
 `anvil-pagerail.js` tracks valid targets and maintains one current entry per rail.
 
+An authored entry can carry `a.sub` for a child, `a.dotted` for a mark, or `a.ribbon` for a filled top-level entry.
+A dotted entry and a ribbon entry take their color from `--rail`, which an inline style or a `g-*` class supplies.
+A current ribbon keeps its fill and shows a light line.
+
 For automatic entries, place the rail and `.railed` content inside `.withpagerail`:
 
 ```html
@@ -104,6 +108,7 @@ A child heading becomes an indented entry.
 Permalink symbols and chips do not enter the labels.
 A heading can supply `data-rail-label`, `data-rail-ruled`, or `data-rail-dotted`.
 Dotted entries use the heading's inherited `--rail` accent.
+The automatic mode has no ribbon attribute, so a ribbon entry needs an authored rail.
 
 ## Code and disclosures
 

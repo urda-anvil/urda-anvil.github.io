@@ -616,18 +616,22 @@
      group) and dense rows: name, dotted leader, short URL. */
   .bookmark-groups { display: flex; flex-direction: column; gap: 24px; }
 
-  /* A divider groups related bookmark sections. --rail supplies its accent. */
+  /* A ribbon heads the bookmark sections of one vendor. --rail supplies the
+     fill. The text takes the page background color for contrast. */
   .bm-vendor {
     margin: 0;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--rail, var(--ember));
+    padding: 8px 14px;
+    background: var(--rail, var(--ember));
     font-family: var(--mono);
     font-size: 22px;
     font-weight: 800;
     letter-spacing: .04em;
     text-transform: uppercase;
-    color: var(--rail, var(--ember));
+    color: var(--bg);
   }
+  /* The permalink sits on the fill, so it takes the text color. */
+  .bm-vendor .heading-anchor,
+  .bm-vendor .heading-anchor:hover { color: inherit; }
 
   .bm-group {
     border-left: 3px solid var(--rail, var(--ember));
@@ -809,6 +813,19 @@
   .pagerail li.ruled { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--border); }
   .pagerail a:hover { color: var(--ink); }
   .pagerail a.on { color: var(--ember); border-left-color: var(--ember); }
+  /* .ribbon fills a top-level entry. --rail supplies the fill. A current
+     ribbon keeps its dark text and shows a light line, because an ember
+     line does not show beside an ember fill. */
+  .pagerail a.ribbon {
+    background: var(--rail, var(--ember));
+    color: var(--bg);
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .pagerail a.ribbon:hover,
+  .pagerail a.ribbon.on { color: var(--bg); }
+  .pagerail a.ribbon.on { border-left-color: var(--ink); }
   .pagerail a:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
 
   @media (max-width: 1024px) {
