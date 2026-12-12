@@ -620,7 +620,7 @@
      fill. The text takes the page background color for contrast. */
   .bm-vendor {
     margin: 0;
-    padding: 8px 14px;
+    padding: 8px 14px 8px 19px;   /* left matches the group text: 3px rail + 16px */
     background: var(--rail, var(--ember));
     font-family: var(--mono);
     font-size: 22px;
