@@ -38,6 +38,9 @@ The Forged Status Line site copies `anvil-core.css` and adds its own Copy button
 That button uses these core selectors: `.code-toolbar`, `.toolbar`, `.toolbar-item`, `.copy-to-clipboard-button` with `[data-copy-state]`, and `.visually-hidden`.
 Do not rename or remove them without a change to that site.
 
+That site also copies `site/404.html` without changes.
+Keep every path in that page root-relative, such as `/res/css/anvil-core.css`, so the copy works below `/forged-statusline/`.
+
 ## Ownership and cascade
 
 Reusable presentation belongs in `anvil-core.css`.
