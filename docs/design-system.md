@@ -12,7 +12,7 @@ Load only the optional scripts that a page needs.
 | Asset under `site/res/` | Contract                                               |
 | ----------------------- | ------------------------------------------------------ |
 | `css/anvil-core.css`    | Shared tokens, layout, typography, and components      |
-| `js/anvil-pagerail.js`  | Authored or automatic outlines, with scroll tracking   |
+| `js/anvil-pagerail.js`  | Scroll tracking for page outlines                      |
 | `js/anvil-content.js`   | Lazy plain-text disclosure content                     |
 | `js/prism.js`           | Vendored highlighting and copy controls                |
 | `js/anvil-copy.js`      | Copy button for `pre.codeblock` on pages without Prism |
@@ -82,35 +82,34 @@ Give a scroll region an accessible label and `tabindex="0"` when needed.
 
 ## Page outlines
 
-An authored `.pagerail` can contain ordinary fragment links.
+A `.pagerail` holds ordinary fragment links, written in the page HTML.
 `anvil-pagerail.js` tracks valid targets and maintains one current entry per rail.
 
-An authored entry can carry `a.sub` for a child, `a.dotted` for a mark, or `a.ribbon` for a filled top-level entry.
+An entry can carry `a.sub` for a child, `a.dotted` for a mark, or `a.ribbon` for a filled top-level entry.
 A dotted entry and a ribbon entry take their color from `--rail`, which an inline style or a `g-*` class supplies.
 A current ribbon keeps its fill and shows a light line.
 
-For automatic entries, place the rail and `.railed` content inside `.withpagerail`:
+Place the rail and the content inside `.withpagerail`:
 
 ```html
 <div class="withpagerail">
-  <nav class="pagerail" aria-label="On this page" data-pagerail="auto">
+  <nav class="pagerail" aria-label="On this page">
     <p class="pagerail-title">On this page</p>
-    <ul><li><a class="totop" href="#top">Overview</a></li></ul>
+    <ul>
+      <li><a class="totop" href="#top">Overview</a></li>
+      <li><a href="#details">Details</a></li>
+      <li><a class="sub" href="#example">Example</a></li>
+    </ul>
   </nav>
-  <div class="railed">
+  <div>
     <h2 id="details">Details<a class="heading-anchor" href="#details" aria-label="Link to this section">#</a></h2>
     <h3 id="example">Example<a class="heading-anchor" href="#example" aria-label="Link to this section">#</a></h3>
   </div>
 </div>
 ```
 
-Automatic rails preserve the authored top entry and derive other entries from `h2[id]` and `h3[id]`.
 Each rail link requires an existing target on the page, such as `id="top"` for the top entry.
-A child heading becomes an indented entry.
-Permalink symbols and chips do not enter the labels.
-A heading can supply `data-rail-label`, `data-rail-ruled`, or `data-rail-dotted`.
-Dotted entries use the heading's inherited `--rail` accent.
-The automatic mode has no ribbon attribute, so a ribbon entry needs an authored rail.
+`li.ruled` adds a divider above an entry.
 
 ## Code and disclosures
 

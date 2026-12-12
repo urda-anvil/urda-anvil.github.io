@@ -1,40 +1,11 @@
 /*
- * Page outlines and scroll tracking. Authored rails work without generation.
- * data-pagerail="auto" derives entries from .railed h2/h3 headings in the same
- * .withpagerail. Load after page renderers. Existing top links remain intact.
+ * Scroll tracking for page outlines. The rail entries are static HTML.
+ * Each .pagerail keeps one current entry, the section in view.
  */
 (() => {
-  function buildRail(rail) {
-    if (rail.dataset.pagerail !== 'auto') return;
-    const content = rail.closest('.withpagerail')?.querySelector('.railed');
-    if (!content) return;
-    const list = rail.querySelector('ul') || rail.appendChild(document.createElement('ul'));
-    // Preserve the authored top link. Headings supply every other entry.
-    for (const item of [...list.children]) {
-      if (!item.querySelector('.totop')) item.remove();
-    }
-    for (const heading of content.querySelectorAll('h2[id], h3[id]')) {
-      const label = heading.cloneNode(true);
-      for (const extra of label.querySelectorAll('.heading-anchor, .chip')) extra.remove();
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = '#' + encodeURIComponent(heading.id);
-      link.textContent = heading.dataset.railLabel || label.textContent.trim();
-      if (heading.tagName === 'H3') link.classList.add('sub');
-      if (heading.hasAttribute('data-rail-ruled')) item.classList.add('ruled');
-      if (heading.hasAttribute('data-rail-dotted')) {
-        link.classList.add('dotted');
-        link.style.setProperty('--rail', getComputedStyle(heading).getPropertyValue('--rail'));
-      }
-      item.append(link);
-      list.append(item);
-    }
-  }
-
   function initRail(rail) {
     if (rail.dataset.railReady) return;
     rail.dataset.railReady = 'true';
-    buildRail(rail);
     const railLinks = [];
     for (const a of rail.querySelectorAll('a[href^="#"]')) {
       let id;

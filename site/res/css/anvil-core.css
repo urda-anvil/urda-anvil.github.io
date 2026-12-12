@@ -762,8 +762,8 @@
 
   /* ---- Page rail ----
      The sticky column needs align-items: start so it can move inside the grid.
-     Below 1024px, the outline stacks above the content. anvil-pagerail.js can
-     build entries from headings and track the section in view. */
+     Below 1024px, the outline stacks above the content. The entries are
+     static HTML. anvil-pagerail.js tracks the section in view. */
   .withpagerail {
     display: grid;
     grid-template-columns: 178px minmax(0, 1fr);
