@@ -373,8 +373,6 @@
     .kv code { white-space: normal; overflow-wrap: anywhere; }
   }
 
-  .kv td .chip + .chip { margin-left: 6px; }
-
   /* fixed-width glyph cell for an emoji/icon column in a .kv table */
   .glyph {
     display: inline-block;
