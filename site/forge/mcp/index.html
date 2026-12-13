@@ -94,7 +94,7 @@
       <a class="nav-card" href="#atlassian">
         <p class="card-title">atlassian<span class="arrow" aria-hidden="true">&rarr;</span></p>
         <p class="card-desc">Read and search Jira and Confluence through Atlassian MCP.</p>
-        <p class="card-meta">293 tools, 59 enabled</p>
+        <p class="card-meta">317 tools, 61 enabled</p>
       </a>
       <a class="nav-card" href="#aws-knowledge-mcp-server">
         <p class="card-title">aws-knowledge-mcp-server<span class="arrow" aria-hidden="true">&rarr;</span></p>
@@ -252,13 +252,14 @@
           <tr><td><code>editConfluenceMauiApp</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Regenerate an existing interactive visualization on a Confluence page.</td></tr>
           <tr><td><code>enableConfluencePublicLink</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Enable the external public link (anonymous share) for a page.</td></tr>
           <tr><td><code>exportConfluenceContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Export content as PDF or Word and return a download link.</td></tr>
-          <tr><td><code>getConfluenceApproval</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a page's approval status, reviewers, progress, or history. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>getConfluenceApproval</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a page's approval status, reviewers, progress, or history.</td></tr>
           <tr><td><code>getConfluenceAttachment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Attachment metadata by attachment ID.</td></tr>
           <tr><td><code>getConfluenceComment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>A single comment by ID.</td></tr>
           <tr><td><code>getConfluenceContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Read any Confluence content such as page, blog, live doc, comment, whiteboard, embed, database, or folder.</td></tr>
-          <tr><td><code>getConfluenceContentAnalytics</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List who viewed a page, live doc, or blog post, and when. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>getConfluenceContentAnalytics</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List who viewed a page, live doc, or blog post, and when.</td></tr>
           <tr><td><code>getConfluenceContentAncestors</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List the ancestor chain (parent, grandparent, and up) of a Confluence content item. Not in Atlassian's tool docs.</td></tr>
           <tr><td><code>getConfluenceContentDescendants</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List descendants of a page, folder, whiteboard, database, embed, or slide, to a set depth. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>getConfluenceContentLabels</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List the labels on a Confluence page, blog post, attachment, or custom content.</td></tr>
           <tr><td><code>getConfluenceContentPermissions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The explicit content-level permission grants on a content entity, each pairing an operation with a principal.</td></tr>
           <tr><td><code>getConfluenceContentRestrictionState</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>General access for a content entity: OPEN, EDIT_RESTRICTED, or fully restricted.</td></tr>
           <tr><td><code>getConfluenceContentStatus</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Read the status badge of a Confluence page or blog post. Not in Atlassian's tool docs.</td></tr>
@@ -273,13 +274,14 @@
           <tr><td><code>getConfluenceTask</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A single inline task by ID.</td></tr>
           <tr><td><code>getConfluenceTemplate</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A template body.</td></tr>
           <tr><td><code>listConfluenceAttachments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Attachment metadata for a content item.</td></tr>
+          <tr><td><code>listConfluenceAvailableContentStatuses</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List the content states (statuses) that can be applied to a page or blog post.</td></tr>
           <tr><td><code>listConfluenceComments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List comments on a page or blog post.</td></tr>
           <tr><td><code>listConfluenceContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List content of one type within a single space.</td></tr>
           <tr><td><code>listConfluenceContentVersions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Version history for a page, live doc, or blog post, newest first.</td></tr>
           <tr><td><code>listConfluenceSpaces</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>List spaces accessible to the caller.</td></tr>
           <tr><td><code>listConfluenceTasks</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Inline tasks, optionally scoped to a page or blog post and filtered by status.</td></tr>
           <tr><td><code>listConfluenceTemplates</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List templates and blueprints.</td></tr>
-          <tr><td><code>manageConfluenceApproval</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Request, decide, cancel, clear, or update a Confluence page approval. Not in Atlassian's tool docs.</td></tr>
+          <tr><td><code>manageConfluenceApproval</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Request, decide, cancel, clear, or update a Confluence page approval.</td></tr>
           <tr><td><code>moveConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Move a page, whiteboard, database, folder, or embed to a new parent or sibling position.</td></tr>
           <tr><td><code>removeConfluenceContentPermissions</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Remove content-level permission grants, optionally narrowed by operation, principal type, or principal.</td></tr>
           <tr><td><code>removeConfluenceReaction</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Remove an emoji reaction from Confluence content.</td></tr>
@@ -313,7 +315,7 @@
       <h4 id="atlassian-bitbucket">Bitbucket</h4>
       <p>Bitbucket is not in use.</p>
       <details class="disclosure">
-        <summary>Show 38 denied tools</summary>
+        <summary>Show 46 denied tools</summary>
         <table class="kv">
           <caption class="visually-hidden">atlassian Bitbucket tools, with the type and permission each carries.</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
@@ -324,6 +326,7 @@
             <tr><td><code>createBitbucketRepoCommit</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a commit.</td></tr>
             <tr><td><code>createBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a pull request.</td></tr>
             <tr><td><code>createBitbucketRepoPullRequestTask</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a task on a pull request.</td></tr>
+            <tr><td><code>declineBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Decline a pull request.</td></tr>
             <tr><td><code>getBitbucketRepoBranch</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a branch.</td></tr>
             <tr><td><code>getBitbucketRepoCommit</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a commit.</td></tr>
             <tr><td><code>getBitbucketRepoCommitReport</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a code-insights report on a commit.</td></tr>
@@ -339,16 +342,22 @@
             <tr><td><code>getBitbucketRepoPullRequestDiff</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The diff of a pull request.</td></tr>
             <tr><td><code>getBitbucketRepository</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a repository.</td></tr>
             <tr><td><code>getBitbucketWorkspace</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a workspace.</td></tr>
+            <tr><td><code>listBitbucketRepoCommitPullRequests</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List pull requests that contain a commit.</td></tr>
             <tr><td><code>listBitbucketRepoCommitReports</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List code-insights reports on a commit.</td></tr>
+            <tr><td><code>listBitbucketRepoCommits</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List commits in a repository.</td></tr>
             <tr><td><code>listBitbucketRepoDeployments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Deployments for a repository.</td></tr>
             <tr><td><code>listBitbucketRepoEnvironments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Deployment environments for a repository.</td></tr>
             <tr><td><code>listBitbucketRepoPipelines</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Pipelines for a repository.</td></tr>
             <tr><td><code>listBitbucketRepoPipelineSteps</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The steps of a pipeline.</td></tr>
+            <tr><td><code>listBitbucketRepoPipelineStepTestCases</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List individual test results for a pipeline step.</td></tr>
             <tr><td><code>listBitbucketRepoPullRequestComments</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Comments on a pull request.</td></tr>
             <tr><td><code>listBitbucketRepoPullRequests</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List pull requests in a repository.</td></tr>
             <tr><td><code>listBitbucketRepoPullRequestTasks</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The tasks on a pull request.</td></tr>
             <tr><td><code>listBitbucketRepositories</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Repositories in a workspace.</td></tr>
+            <tr><td><code>listBitbucketWorkspaceProjects</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List projects in a workspace.</td></tr>
+            <tr><td><code>listBitbucketWorkspacePullRequests</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List pull requests across repositories in a workspace.</td></tr>
             <tr><td><code>listBitbucketWorkspaces</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Workspaces the user is a member of.</td></tr>
+            <tr><td><code>listMyBitbucketPullRequests</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List pull requests you authored in a workspace.</td></tr>
             <tr><td><code>mergeBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Merge a pull request.</td></tr>
             <tr><td><code>reopenBitbucketRepoPullRequestComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Reopen a resolved comment thread.</td></tr>
             <tr><td><code>requestChangesOnBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Request changes on a pull request.</td></tr>
@@ -356,6 +365,7 @@
             <tr><td><code>runBitbucketRepoPipeline</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Run a pipeline.</td></tr>
             <tr><td><code>setBitbucketRepoPullRequestTaskState</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Resolve or reopen a pull request task.</td></tr>
             <tr><td><code>updateBitbucketRepoPullRequest</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update a pull request.</td></tr>
+            <tr><td><code>updateBitbucketRepoPullRequestComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update the text of a comment on a pull request.</td></tr>
           </tbody>
         </table>
       </details>
@@ -389,13 +399,15 @@
       <h4 id="atlassian-jira-align">Jira Align</h4>
       <p>Jira Align is not in use.</p>
       <details class="disclosure">
-        <summary>Show 6 denied tools</summary>
+        <summary>Show 8 denied tools</summary>
         <table class="kv">
           <caption class="visually-hidden">atlassian Jira Align tools, with the type and permission each carries.</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
           <tbody>
             <tr><td><code>createJiraAlignItem</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a Jira Align item using fields and requirements configured for its item type and portfolio.</td></tr>
             <tr><td><code>describeJiraAlignItemType</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Discover valid fields, allowed values, required fields, and filtering capabilities for a Jira Align item type.</td></tr>
+            <tr><td><code>getJiraAlignAcceptanceCriteria</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get the acceptance criteria of a Jira Align epic, capability, feature, or story by its numeric ID.</td></tr>
+            <tr><td><code>getJiraAlignBenefitsAndApprovers</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a Jira Align epic's benefits, such as funding stage and sponsors, and its approvers with their approval status, by its numeric ID.</td></tr>
             <tr><td><code>getJiraAlignItem</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a Jira Align item by its numeric ID and item type, with optional related-item expansion.</td></tr>
             <tr><td><code>getJiraAlignTerminology</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get the organization's Jira Align terminology, including customized names for entities and fields.</td></tr>
             <tr><td><code>listJiraAlignItems</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search and list Jira Align items by type using field selection, filters, ordering, expansion, and pagination.</td></tr>
@@ -543,20 +555,32 @@
       <h4 id="atlassian-focus">Focus</h4>
       <p>Focus areas are not in use.</p>
       <details class="disclosure">
-        <summary>Show 10 denied tools</summary>
+        <summary>Show 22 denied tools</summary>
         <table class="kv">
           <caption class="visually-hidden">atlassian Focus tools, with the type and permission each carries.</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
           <tbody>
+            <tr><td><code>addFocusComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add a comment to an ask, or reply to one of its top-level comments.</td></tr>
+            <tr><td><code>createAsk</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a draft ask from a configured ask type.</td></tr>
             <tr><td><code>createFocusArea</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a focus area in a workspace.</td></tr>
             <tr><td><code>createFocusAreaStatusUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Post a status update recording a change to status and/or target date, with an optional progress summary.</td></tr>
+            <tr><td><code>duplicateAsk</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create draft copies of an ask for several owners or receiving teams in one call.</td></tr>
+            <tr><td><code>generateFocusAreaStatusUpdateSummary</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>AI-written draft of a focus area status update, with a suggested health, based on its linked goals, projects, sub-focus areas, and Jira work, plus Slack and Loom content if they're connected. To post or save it, use createFocusAreaStatusUpdate.</td></tr>
+            <tr><td><code>getAsk</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get an ask by ARI, UUID, or page URL, with optional details such as custom fields, links, related items, comments, status updates, and activity history.</td></tr>
+            <tr><td><code>getAskConfiguration</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List the active ask types in a workspace and, optionally, its ask statuses and the standard and custom fields used to create an ask.</td></tr>
             <tr><td><code>getFocusArea</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>A focus area by UUID, ARI, or page URL, with optional expansions.</td></tr>
             <tr><td><code>getFocusAreaCustomFields</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The custom fields configured for focus areas in a workspace, with their types and select options.</td></tr>
-            <tr><td><code>getFocusAreaStatuses</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>getFocusAreaStatuses</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The focus area statuses your admins have configured for a workspace, in display order.</td></tr>
             <tr><td><code>getFocusAreaTypes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The configured focus-area type hierarchy for a workspace.</td></tr>
             <tr><td><code>linkToFocusArea</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Link sub-focus areas to a focus area, one connection type per call.</td></tr>
+            <tr><td><code>manageFocusAreaTags</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add or remove existing tags on a focus area, preserving all other tags.</td></tr>
+            <tr><td><code>manageFocusComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Edit a comment you wrote on an ask by replacing its text.</td></tr>
+            <tr><td><code>manageFollowers</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Follow or unfollow a focus area for the current user, or add or remove other people as followers.</td></tr>
             <tr><td><code>manageStarred</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Star or unstar a focus area for the current user.</td></tr>
+            <tr><td><code>searchAsks</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search asks by name, people, ask type, priority, status, team, dates, or custom fields, with sorting and pagination.</td></tr>
             <tr><td><code>searchFocusAreas</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search focus areas by text and structured filters.</td></tr>
+            <tr><td><code>searchFocusTags</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search existing tags available to a Focus site by name.</td></tr>
+            <tr><td><code>updateAsk</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update an existing ask's fields, owner, teams, impacted item, custom field values, links, status, and dates, including accepting or rejecting a proposed date.</td></tr>
             <tr><td><code>updateFocusArea</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update name, owner, start date, or description on an existing focus area.</td></tr>
           </tbody>
         </table>
@@ -624,13 +648,13 @@
           <caption class="visually-hidden">atlassian Artifacts tools, with the type and permission each carries.</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
           <tbody>
-            <tr><td><code>createArtifactsUpload</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Start an artifact upload and return a pre-signed upload URL. Not in Atlassian's tool docs.</td></tr>
-            <tr><td><code>createArtifactThumbnailUpload</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Start a thumbnail upload for an artifact. Not in Atlassian's tool docs.</td></tr>
-            <tr><td><code>getArtifact</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get metadata for an artifact by ID. Not in Atlassian's tool docs.</td></tr>
-            <tr><td><code>listArtifacts</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List artifacts that the current user created. Not in Atlassian's tool docs.</td></tr>
-            <tr><td><code>publishArtifact</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Finish an artifact upload and return its link. Not in Atlassian's tool docs.</td></tr>
-            <tr><td><code>revokeArtifactShare</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Stop sharing an artifact with users, groups, or teams. Not in Atlassian's tool docs.</td></tr>
-            <tr><td><code>shareArtifact</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Grant users, groups, or teams permission to view an artifact. Not in Atlassian's tool docs.</td></tr>
+            <tr><td><code>createArtifactsUpload</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Start an artifact upload and return a pre-signed upload URL.</td></tr>
+            <tr><td><code>createArtifactThumbnailUpload</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Start a thumbnail upload for an artifact.</td></tr>
+            <tr><td><code>getArtifact</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get metadata for an artifact by ID.</td></tr>
+            <tr><td><code>listArtifacts</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>List artifacts that the current user created.</td></tr>
+            <tr><td><code>publishArtifact</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Finish an artifact upload and return its link.</td></tr>
+            <tr><td><code>revokeArtifactShare</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Stop sharing an artifact with users, groups, or teams.</td></tr>
+            <tr><td><code>shareArtifact</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Grant users, groups, or teams permission to view an artifact.</td></tr>
           </tbody>
         </table>
       </details>
@@ -777,6 +801,7 @@
     "mcp__atlassian__getConfluenceContent",
     "mcp__atlassian__getConfluenceContentAncestors",
     "mcp__atlassian__getConfluenceContentDescendants",
+    "mcp__atlassian__getConfluenceContentLabels",
     "mcp__atlassian__getConfluenceContentStatus",
     "mcp__atlassian__getConfluenceContentVersion",
     "mcp__atlassian__getConfluencePersonalSpace",
@@ -787,6 +812,7 @@
     "mcp__atlassian__getJiraIssueTypeMetaWithFields",
     "mcp__atlassian__getMyWork",
     "mcp__atlassian__listConfluenceAttachments",
+    "mcp__atlassian__listConfluenceAvailableContentStatuses",
     "mcp__atlassian__listConfluenceComments",
     "mcp__atlassian__listConfluenceContent",
     "mcp__atlassian__listConfluenceContentVersions",
@@ -831,6 +857,7 @@
     "mcp__atlassian__addConfluenceReaction",
     "mcp__atlassian__addConnectionsToGoals",
     "mcp__atlassian__addConnectionsToProjects",
+    "mcp__atlassian__addFocusComment",
     "mcp__atlassian__addGraphContext",
     "mcp__atlassian__addLoomInteraction",
     "mcp__atlassian__addOrEditJiraIssueWorklog",
@@ -842,6 +869,7 @@
     "mcp__atlassian__convertJiraIssueHierarchy",
     "mcp__atlassian__createArtifactsUpload",
     "mcp__atlassian__createArtifactThumbnailUpload",
+    "mcp__atlassian__createAsk",
     "mcp__atlassian__createBitbucketRepoBranch",
     "mcp__atlassian__createBitbucketRepoCommit",
     "mcp__atlassian__createBitbucketRepoPullRequest",
@@ -864,15 +892,20 @@
     "mcp__atlassian__createTalentSkill",
     "mcp__atlassian__createTeam",
     "mcp__atlassian__decideJsmRequestApproval",
+    "mcp__atlassian__declineBitbucketRepoPullRequest",
     "mcp__atlassian__deleteJiraComment",
     "mcp__atlassian__deleteJiraIssue",
     "mcp__atlassian__deleteJiraIssueAttachment",
     "mcp__atlassian__describeJiraAlignItemType",
     "mcp__atlassian__diffCodeSymbols",
     "mcp__atlassian__disableConfluencePublicLink",
+    "mcp__atlassian__duplicateAsk",
     "mcp__atlassian__editJiraEntityProperty",
     "mcp__atlassian__enableConfluencePublicLink",
+    "mcp__atlassian__generateFocusAreaStatusUpdateSummary",
     "mcp__atlassian__getArtifact",
+    "mcp__atlassian__getAsk",
+    "mcp__atlassian__getAskConfiguration",
     "mcp__atlassian__getAssetsObject",
     "mcp__atlassian__getAssetsObjectsById",
     "mcp__atlassian__getAssetsObjectSchema",
@@ -918,6 +951,8 @@
     "mcp__atlassian__getGraphObject",
     "mcp__atlassian__getInsightsResource",
     "mcp__atlassian__getInsightsResourceLineage",
+    "mcp__atlassian__getJiraAlignAcceptanceCriteria",
+    "mcp__atlassian__getJiraAlignBenefitsAndApprovers",
     "mcp__atlassian__getJiraAlignItem",
     "mcp__atlassian__getJiraAlignTerminology",
     "mcp__atlassian__getJiraBoardConfig",
@@ -960,15 +995,20 @@
     "mcp__atlassian__listArtifacts",
     "mcp__atlassian__listAssetsObjectSchemas",
     "mcp__atlassian__listAssetsObjectTypeAttributes",
+    "mcp__atlassian__listBitbucketRepoCommitPullRequests",
     "mcp__atlassian__listBitbucketRepoCommitReports",
+    "mcp__atlassian__listBitbucketRepoCommits",
     "mcp__atlassian__listBitbucketRepoDeployments",
     "mcp__atlassian__listBitbucketRepoEnvironments",
     "mcp__atlassian__listBitbucketRepoPipelines",
     "mcp__atlassian__listBitbucketRepoPipelineSteps",
+    "mcp__atlassian__listBitbucketRepoPipelineStepTestCases",
     "mcp__atlassian__listBitbucketRepoPullRequestComments",
     "mcp__atlassian__listBitbucketRepoPullRequests",
     "mcp__atlassian__listBitbucketRepoPullRequestTasks",
     "mcp__atlassian__listBitbucketRepositories",
+    "mcp__atlassian__listBitbucketWorkspaceProjects",
+    "mcp__atlassian__listBitbucketWorkspacePullRequests",
     "mcp__atlassian__listBitbucketWorkspaces",
     "mcp__atlassian__listCapacityPlanNonProjectWork",
     "mcp__atlassian__listCodeDirectory",
@@ -984,7 +1024,11 @@
     "mcp__atlassian__listJiraProjectComponents",
     "mcp__atlassian__listLoomObjectFolders",
     "mcp__atlassian__listLoomObjects",
+    "mcp__atlassian__listMyBitbucketPullRequests",
     "mcp__atlassian__manageConfluenceApproval",
+    "mcp__atlassian__manageFocusAreaTags",
+    "mcp__atlassian__manageFocusComment",
+    "mcp__atlassian__manageFollowers",
     "mcp__atlassian__manageJiraProjectVersion",
     "mcp__atlassian__manageJiraProjectVersionRelatedWork",
     "mcp__atlassian__manageJiraSprint",
@@ -1012,10 +1056,12 @@
     "mcp__atlassian__revokeArtifactShare",
     "mcp__atlassian__runBitbucketRepoPipeline",
     "mcp__atlassian__scanCodeRepo",
+    "mcp__atlassian__searchAsks",
     "mcp__atlassian__searchAssetsObjects",
     "mcp__atlassian__searchCapacityPlanNonProjectWork",
     "mcp__atlassian__searchCode",
     "mcp__atlassian__searchFocusAreas",
+    "mcp__atlassian__searchFocusTags",
     "mcp__atlassian__searchGoals",
     "mcp__atlassian__searchInsightsResources",
     "mcp__atlassian__searchJsmRequests",
@@ -1039,7 +1085,9 @@
     "mcp__atlassian__unwatchConfluenceContent",
     "mcp__atlassian__unwatchConfluenceLabel",
     "mcp__atlassian__unwatchConfluenceSpace",
+    "mcp__atlassian__updateAsk",
     "mcp__atlassian__updateBitbucketRepoPullRequest",
+    "mcp__atlassian__updateBitbucketRepoPullRequestComment",
     "mcp__atlassian__updateCapacityPlanAllocation",
     "mcp__atlassian__updateCapacityPlanAllocations",
     "mcp__atlassian__updateCapacityPlanNonProjectWork",
@@ -1120,6 +1168,7 @@ enabled_tools = [
   "getConfluenceContent",
   "getConfluenceContentAncestors",
   "getConfluenceContentDescendants",
+  "getConfluenceContentLabels",
   "getConfluenceContentStatus",
   "getConfluenceContentVersion",
   "getConfluencePersonalSpace",
@@ -1130,6 +1179,7 @@ enabled_tools = [
   "getJiraIssueTypeMetaWithFields",
   "getMyWork",
   "listConfluenceAttachments",
+  "listConfluenceAvailableContentStatuses",
   "listConfluenceComments",
   "listConfluenceContent",
   "listConfluenceContentVersions",
@@ -1162,6 +1212,7 @@ disabled_tools = [
   "addConfluenceReaction",
   "addConnectionsToGoals",
   "addConnectionsToProjects",
+  "addFocusComment",
   "addGraphContext",
   "addLoomInteraction",
   "addOrEditJiraIssueWorklog",
@@ -1173,6 +1224,7 @@ disabled_tools = [
   "convertJiraIssueHierarchy",
   "createArtifactsUpload",
   "createArtifactThumbnailUpload",
+  "createAsk",
   "createBitbucketRepoBranch",
   "createBitbucketRepoCommit",
   "createBitbucketRepoPullRequest",
@@ -1195,15 +1247,20 @@ disabled_tools = [
   "createTalentSkill",
   "createTeam",
   "decideJsmRequestApproval",
+  "declineBitbucketRepoPullRequest",
   "deleteJiraComment",
   "deleteJiraIssue",
   "deleteJiraIssueAttachment",
   "describeJiraAlignItemType",
   "diffCodeSymbols",
   "disableConfluencePublicLink",
+  "duplicateAsk",
   "editJiraEntityProperty",
   "enableConfluencePublicLink",
+  "generateFocusAreaStatusUpdateSummary",
   "getArtifact",
+  "getAsk",
+  "getAskConfiguration",
   "getAssetsObject",
   "getAssetsObjectsById",
   "getAssetsObjectSchema",
@@ -1249,6 +1306,8 @@ disabled_tools = [
   "getGraphObject",
   "getInsightsResource",
   "getInsightsResourceLineage",
+  "getJiraAlignAcceptanceCriteria",
+  "getJiraAlignBenefitsAndApprovers",
   "getJiraAlignItem",
   "getJiraAlignTerminology",
   "getJiraBoardConfig",
@@ -1291,15 +1350,20 @@ disabled_tools = [
   "listArtifacts",
   "listAssetsObjectSchemas",
   "listAssetsObjectTypeAttributes",
+  "listBitbucketRepoCommitPullRequests",
   "listBitbucketRepoCommitReports",
+  "listBitbucketRepoCommits",
   "listBitbucketRepoDeployments",
   "listBitbucketRepoEnvironments",
   "listBitbucketRepoPipelines",
   "listBitbucketRepoPipelineSteps",
+  "listBitbucketRepoPipelineStepTestCases",
   "listBitbucketRepoPullRequestComments",
   "listBitbucketRepoPullRequests",
   "listBitbucketRepoPullRequestTasks",
   "listBitbucketRepositories",
+  "listBitbucketWorkspaceProjects",
+  "listBitbucketWorkspacePullRequests",
   "listBitbucketWorkspaces",
   "listCapacityPlanNonProjectWork",
   "listCodeDirectory",
@@ -1315,7 +1379,11 @@ disabled_tools = [
   "listJiraProjectComponents",
   "listLoomObjectFolders",
   "listLoomObjects",
+  "listMyBitbucketPullRequests",
   "manageConfluenceApproval",
+  "manageFocusAreaTags",
+  "manageFocusComment",
+  "manageFollowers",
   "manageJiraProjectVersion",
   "manageJiraProjectVersionRelatedWork",
   "manageJiraSprint",
@@ -1343,10 +1411,12 @@ disabled_tools = [
   "revokeArtifactShare",
   "runBitbucketRepoPipeline",
   "scanCodeRepo",
+  "searchAsks",
   "searchAssetsObjects",
   "searchCapacityPlanNonProjectWork",
   "searchCode",
   "searchFocusAreas",
+  "searchFocusTags",
   "searchGoals",
   "searchInsightsResources",
   "searchJsmRequests",
@@ -1370,7 +1440,9 @@ disabled_tools = [
   "unwatchConfluenceContent",
   "unwatchConfluenceLabel",
   "unwatchConfluenceSpace",
+  "updateAsk",
   "updateBitbucketRepoPullRequest",
+  "updateBitbucketRepoPullRequestComment",
   "updateCapacityPlanAllocation",
   "updateCapacityPlanAllocations",
   "updateCapacityPlanNonProjectWork",
