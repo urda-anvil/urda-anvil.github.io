@@ -114,7 +114,7 @@
       <a class="nav-card" href="#exa">
         <p class="card-title">exa<span class="arrow" aria-hidden="true">&rarr;</span></p>
         <p class="card-desc">Web search and full page text for AI agents, from Exa.</p>
-        <p class="card-meta">4 tools, 3 enabled</p>
+        <p class="card-meta">5 tools, 3 enabled</p>
       </a>
       <a class="nav-card" href="#grep">
         <p class="card-title">grep<span class="arrow" aria-hidden="true">&rarr;</span></p>
@@ -685,12 +685,13 @@
     <section class="section server">
       <h2 id="exa">exa<a class="heading-anchor" href="#exa" aria-label="Link to this section">#</a></h2>
       <p class="meta-row"><code>mcp__exa__</code><a href="https://exa.ai/docs/get-started/exa-mcp" target="_blank" rel="noopener noreferrer">MCP docs &nearr;</a></p>
-      <p>The URL carries two parameters. The login flag signs in to Exa through OAuth, so usage bills to the Exa account. The tools list replaces the default tool set, so agent_run never loads. The deny rule also blocks it.</p>
+      <p>The URL carries two parameters. The login flag signs in to Exa through OAuth, so usage bills to the Exa account. The tools list replaces the default tool set, so agent_run and agent_run_status never load. The deny rules also block them.</p>
       <table class="kv">
         <caption class="visually-hidden">exa tools, with the type and permission each carries.</caption>
         <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
         <tbody>
           <tr><td><code>agent_run</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Run multi-step research, list-building, enrichment, and structured output.</td></tr>
+          <tr><td><code>agent_run_status</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Check an existing run or retrieve its result without starting another run.</td></tr>
           <tr><td><code>web_fetch_exa</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Read a webpage's full content as clean markdown.</td></tr>
           <tr><td><code>web_search_advanced_exa</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Advanced web search with full control over filters, domains, dates, and content options.</td></tr>
           <tr><td><code>web_search_exa</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Search the web for any topic and get clean, ready-to-use content.</td></tr>
@@ -1058,7 +1059,8 @@
     "mcp__atlassian__watchConfluenceLabel",
     "mcp__atlassian__watchConfluenceSpace",
     "mcp__atlassian__watchJiraIssue",
-    "mcp__exa__agent_run"
+    "mcp__exa__agent_run",
+    "mcp__exa__agent_run_status"
   ]
 }</code></pre>
     </section>
@@ -1437,6 +1439,7 @@ enabled_tools = [
 ]
 disabled_tools = [
   "agent_run",
+  "agent_run_status",
 ]
 default_tools_approval_mode = "approve"
 
