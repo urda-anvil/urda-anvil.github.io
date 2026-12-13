@@ -25,6 +25,7 @@ under the Apache 2.0 license.
 ## Rules
 
 - [ste.md](https://anvil.urda.com/forge/rules/raw/ste.md): Simplified Technical English, always-on
+- [mcp-exa.md](https://anvil.urda.com/forge/rules/raw/mcp-exa.md): MCP: Exa, always-on
 
 ## Optional
 

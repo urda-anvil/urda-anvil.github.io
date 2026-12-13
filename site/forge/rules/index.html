@@ -80,6 +80,12 @@
               <td><span class="chip load-chip always">always-on</span></td>
               <td><a href="/forge/rules/raw/ste.md"><code>ste.md</code></a></td>
             </tr>
+            <tr>
+              <td><a href="#mcp-exa">MCP: Exa</a></td>
+              <td>The agent knows when to use Exa and when to use its own web tools.</td>
+              <td><span class="chip load-chip always">always-on</span></td>
+              <td><a href="/forge/rules/raw/mcp-exa.md"><code>mcp-exa.md</code></a></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -91,6 +97,7 @@
         <ul>
           <li><a class="totop" href="#top">Rules</a></li>
           <li><a href="#ste">Simplified Technical English</a></li>
+          <li><a href="#mcp-exa">MCP: Exa</a></li>
         </ul>
       </nav>
 
@@ -191,6 +198,50 @@ STE does not govern:
 - Artifacts with their own house style, such as a commit message. The
   project convention wins on structure, format, and required phrases.
   STE governs the remaining prose.
+</code></pre>
+          </details>
+        </section>
+
+        <section class="section rule">
+          <h2 id="mcp-exa">MCP: Exa
+            <span class="chip load-chip always">always-on</span><a class="heading-anchor" href="#mcp-exa" aria-label="Link to this section">#</a></h2>
+          <p>Tells the agent when to use Exa and when to use its own web
+            tools. The agent uses its own search for a quick question, and
+            Exa to read a page or to filter a search.</p>
+          <pre class="codeblock compact accent rule-url" data-toolbar-order="copy-to-clipboard" data-prismjs-copy="Copy URL" data-prismjs-copy-success="URL copied!"><code class="language-none">https://anvil.urda.com/forge/rules/raw/mcp-exa.md</code></pre>
+          <p>The rule expects the three Exa tools from the
+            <a href="/forge/mcp/#exa">exa section of the MCP page</a>.</p>
+          <!-- The rule text in this fold is a copy of raw/mcp-exa.md. Change
+               both files together. Start the text right after the <code> tag,
+               and keep each line at column 0. Escape the characters <, >,
+               and &. -->
+          <details class="disclosure">
+            <summary>Show the rule</summary>
+            <pre class="codeblock" data-toolbar-order="copy-to-clipboard" data-prismjs-copy="Copy Rule" data-prismjs-copy-success="Rule copied!"><code class="language-markdown"># Exa
+
+Exa is an MCP server for web search and page fetch. Use it beside the
+built-in web tools. Give each tool one job:
+
+- To answer a quick question, use the built-in web search.
+- To research a topic, use the built-in web search and `web_search_exa`
+  together.
+- To read a page that the user shares, or a page that you will quote or act
+  on, use `web_fetch_exa`. It returns the page text. A built-in fetch tool
+  can return a summary, and a summary can drop detail.
+- Use `web_search_advanced_exa` when the search needs a date range, a
+  category, or a domain filter.
+
+A fetch returns only the start of a long page by default. The cut ends with
+a note that gives an offset. Use that offset to read the rest. Put all the
+URLs that you need in one call.
+
+Do not enable summaries or subpage crawls, and do not request more than 10
+results, unless the user asks for them.
+
+When a web task needs more than about five searches, delegate it to a
+subagent. Return only the findings.
+
+When an Exa tool is absent, or a call fails, use the built-in web tools.
 </code></pre>
           </details>
         </section>
