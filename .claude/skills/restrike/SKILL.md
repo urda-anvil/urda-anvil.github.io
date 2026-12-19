@@ -173,7 +173,7 @@ the forge harness table, the forge effort table, and the bookmarks group.
 | --- | --- | --- |
 | Anthropic | No stated rule. Keep the order on the page | Fable, Mythos, Opus, Sonnet, Haiku |
 | OpenAI | By family, from the most capable to the cheapest | Astra, Sol, Terra, Luna |
-| Google | By plan gate, with the most restricted plan first | Carbon, Neon, Hydrogen |
+| Google | By plan gate, with the most restricted plan first | Carbon, Neon, Helium |
 
 Rules:
 
