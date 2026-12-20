@@ -94,7 +94,7 @@
       <a class="nav-card" href="#atlassian">
         <p class="card-title">atlassian<span class="arrow" aria-hidden="true">&rarr;</span></p>
         <p class="card-desc">Read and search Jira and Confluence through Atlassian MCP.</p>
-        <p class="card-meta">317 tools, 61 enabled</p>
+        <p class="card-meta">317 tools, 57 enabled</p>
       </a>
       <a class="nav-card" href="#aws-knowledge-mcp-server">
         <p class="card-title">aws-knowledge-mcp-server<span class="arrow" aria-hidden="true">&rarr;</span></p>
@@ -242,14 +242,14 @@
           <tr><td><code>createConfluenceAttachment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Prepare an attachment upload and return a local curl command.</td></tr>
           <tr><td><code>createConfluenceComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create or reply to a footer or inline comment on a page or blog post.</td></tr>
           <tr><td><code>createConfluenceContent</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Create a page, blog post, live doc, whiteboard, database, embed, smart link, or folder.</td></tr>
-          <tr><td><code>createConfluenceInfographicForPage</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Generate an infographic image for a Confluence page.</td></tr>
-          <tr><td><code>createConfluenceMauiApp</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Generate an interactive visualization for a Confluence page.</td></tr>
+          <tr><td><code>createConfluenceInfographicForPage</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Generate an infographic image for a Confluence page.</td></tr>
+          <tr><td><code>createConfluenceMauiApp</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Generate an interactive visualization for a Confluence page.</td></tr>
           <tr><td><code>createConfluenceSpace</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a space.</td></tr>
           <tr><td><code>diffConfluenceContentVersions</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>A unified diff between two versions of a page, live doc, or blog post.</td></tr>
           <tr><td><code>disableConfluencePublicLink</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Disable the external public link for a page.</td></tr>
           <tr><td><code>downloadConfluenceAttachment</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>An attachment download URL plus a local curl command.</td></tr>
-          <tr><td><code>editConfluenceInfographicForPage</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Regenerate an existing infographic image on a Confluence page.</td></tr>
-          <tr><td><code>editConfluenceMauiApp</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip ask">ask</span></td><td>Regenerate an existing interactive visualization on a Confluence page.</td></tr>
+          <tr><td><code>editConfluenceInfographicForPage</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Regenerate an existing infographic image on a Confluence page.</td></tr>
+          <tr><td><code>editConfluenceMauiApp</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Regenerate an existing interactive visualization on a Confluence page.</td></tr>
           <tr><td><code>enableConfluencePublicLink</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Enable the external public link (anonymous share) for a page.</td></tr>
           <tr><td><code>exportConfluenceContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip allow">allow</span></td><td>Export content as PDF or Word and return a download link.</td></tr>
           <tr><td><code>getConfluenceApproval</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get a page's approval status, reviewers, progress, or history.</td></tr>
@@ -876,6 +876,8 @@
     "mcp__atlassian__createBitbucketRepoPullRequestTask",
     "mcp__atlassian__createCapacityPlanNonProjectWork",
     "mcp__atlassian__createConfluenceComment",
+    "mcp__atlassian__createConfluenceInfographicForPage",
+    "mcp__atlassian__createConfluenceMauiApp",
     "mcp__atlassian__createConfluenceSpace",
     "mcp__atlassian__createFocusArea",
     "mcp__atlassian__createFocusAreaStatusUpdate",
@@ -900,6 +902,8 @@
     "mcp__atlassian__diffCodeSymbols",
     "mcp__atlassian__disableConfluencePublicLink",
     "mcp__atlassian__duplicateAsk",
+    "mcp__atlassian__editConfluenceInfographicForPage",
+    "mcp__atlassian__editConfluenceMauiApp",
     "mcp__atlassian__editJiraEntityProperty",
     "mcp__atlassian__enableConfluencePublicLink",
     "mcp__atlassian__generateFocusAreaStatusUpdateSummary",
@@ -1140,8 +1144,8 @@
 enabled = true
 required = false
 url = "https://mcp.atlassian.com/v2/mcp?tools=all"
-# Codex uses enabled_tools as a strict allow list. Include writes here and
-# use writes approval mode to match Claude's runtime permission behavior.
+# enabled_tools is a strict allow list. Writes are listed here, and the
+# "writes" approval mode gates them.
 enabled_tools = [
   "addLabelsToConfluenceContent",
   "addOrEditJiraIssueComment",
@@ -1150,16 +1154,12 @@ enabled_tools = [
   "copyConfluenceContent",
   "createConfluenceAttachment",
   "createConfluenceContent",
-  "createConfluenceInfographicForPage",
-  "createConfluenceMauiApp",
   "createJiraIssue",
   "createJiraIssueLink",
   "createJiraIssueRemoteIssueLink",
   "diffConfluenceContentVersions",
   "downloadConfluenceAttachment",
   "downloadJiraIssueAttachment",
-  "editConfluenceInfographicForPage",
-  "editConfluenceMauiApp",
   "editJiraIssue",
   "exportConfluenceContent",
   "getAccessibleAtlassianResources",
@@ -1231,6 +1231,8 @@ disabled_tools = [
   "createBitbucketRepoPullRequestTask",
   "createCapacityPlanNonProjectWork",
   "createConfluenceComment",
+  "createConfluenceInfographicForPage",
+  "createConfluenceMauiApp",
   "createConfluenceSpace",
   "createFocusArea",
   "createFocusAreaStatusUpdate",
@@ -1255,6 +1257,8 @@ disabled_tools = [
   "diffCodeSymbols",
   "disableConfluencePublicLink",
   "duplicateAsk",
+  "editConfluenceInfographicForPage",
+  "editConfluenceMauiApp",
   "editJiraEntityProperty",
   "enableConfluencePublicLink",
   "generateFocusAreaStatusUpdateSummary",
