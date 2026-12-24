@@ -94,7 +94,7 @@
       <a class="nav-card" href="#atlassian">
         <p class="card-title">atlassian<span class="arrow" aria-hidden="true">&rarr;</span></p>
         <p class="card-desc">Read and search Jira and Confluence through Atlassian MCP.</p>
-        <p class="card-meta">331 tools, 57 enabled</p>
+        <p class="card-meta">332 tools, 57 enabled</p>
       </a>
       <a class="nav-card" href="#aws-knowledge-mcp-server">
         <p class="card-title">aws-knowledge-mcp-server<span class="arrow" aria-hidden="true">&rarr;</span></p>
@@ -547,13 +547,14 @@
       <h4 id="atlassian-projects">Projects</h4>
       <p>Atlassian Home projects are not in use. Jira projects are in the Jira category.</p>
       <details class="disclosure">
-        <summary>Show 11 denied tools</summary>
+        <summary>Show 12 denied tools</summary>
         <table class="kv">
           <caption class="visually-hidden">atlassian Projects tools, with the type and permission each carries.</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
           <tbody>
             <tr><td><code>addConnectionsToProjects</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add one type of connection to one or more projects.</td></tr>
             <tr><td><code>createProject</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create an Atlassian project.</td></tr>
+            <tr><td><code>createProjectComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add a comment to a project or to one of its updates.</td></tr>
             <tr><td><code>createProjectUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a progress update for an existing project.</td></tr>
             <tr><td><code>editProjectUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Edit the summary, target date, or notes of an existing project update, or replace a project&rsquo;s unposted draft update.</td></tr>
             <tr><td><code>getProject</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One project by its exact ARI or key, with optional related details.</td></tr>
@@ -907,6 +908,7 @@
     "mcp__atlassian__createLoomObjectFolder",
     "mcp__atlassian__createLoomObjectUpload",
     "mcp__atlassian__createProject",
+    "mcp__atlassian__createProjectComment",
     "mcp__atlassian__createProjectUpdate",
     "mcp__atlassian__createTalentSkill",
     "mcp__atlassian__createTeam",
@@ -1276,6 +1278,7 @@ disabled_tools = [
   "createLoomObjectFolder",
   "createLoomObjectUpload",
   "createProject",
+  "createProjectComment",
   "createProjectUpdate",
   "createTalentSkill",
   "createTeam",
