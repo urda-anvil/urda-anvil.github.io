@@ -94,7 +94,7 @@
       <a class="nav-card" href="#atlassian">
         <p class="card-title">atlassian<span class="arrow" aria-hidden="true">&rarr;</span></p>
         <p class="card-desc">Read and search Jira and Confluence through Atlassian MCP.</p>
-        <p class="card-meta">317 tools, 57 enabled</p>
+        <p class="card-meta">331 tools, 57 enabled</p>
       </a>
       <a class="nav-card" href="#aws-knowledge-mcp-server">
         <p class="card-title">aws-knowledge-mcp-server<span class="arrow" aria-hidden="true">&rarr;</span></p>
@@ -418,12 +418,13 @@
       <h4 id="atlassian-loom">Loom</h4>
       <p>Loom is not in use.</p>
       <details class="disclosure">
-        <summary>Show 13 denied tools</summary>
+        <summary>Show 14 denied tools</summary>
         <table class="kv">
           <caption class="visually-hidden">atlassian Loom tools, with the type and permission each carries.</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
           <tbody>
             <tr><td><code>addLoomInteraction</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add a timestamped comment or emoji reaction to a Loom object.</td></tr>
+            <tr><td><code>addLoomObjectLink</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td></td></tr>
             <tr><td><code>createLoomObjectFolder</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a folder in the current workspace, optionally nested or in a space.</td></tr>
             <tr><td><code>createLoomObjectUpload</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Start a direct upload from a local video file (step 1 of 2).</td></tr>
             <tr><td><code>getLoomObjectsContent</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Get one or more Loom objects by ARI, share URL, or embed URL, with requested metadata and content.</td></tr>
@@ -520,25 +521,33 @@
       <h4 id="atlassian-goals">Goals</h4>
       <p>Goals are not in use.</p>
       <details class="disclosure">
-        <summary>Show 7 denied tools</summary>
+        <summary>Show 15 denied tools</summary>
         <table class="kv">
           <caption class="visually-hidden">atlassian Goals tools, with the type and permission each carries.</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
           <tbody>
             <tr><td><code>addConnectionsToGoals</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add one type of connection to one or more goals.</td></tr>
             <tr><td><code>createGoal</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a goal or success measure using an enabled goal type.</td></tr>
+            <tr><td><code>createGoalComment</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add a comment to a goal or to one of its updates.</td></tr>
+            <tr><td><code>createGoalMetric</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a metric and attach its target to a goal, or attach a target for an existing metric.</td></tr>
             <tr><td><code>createGoalUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a progress update for an existing goal.</td></tr>
+            <tr><td><code>editGoalUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Edit the summary, target date, or notes of an existing goal update, or replace a goal&rsquo;s unposted draft update.</td></tr>
             <tr><td><code>getGoal</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One goal by its exact ARI or key, with optional related details.</td></tr>
             <tr><td><code>getGoalTypes</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>The goal types available in a site for creating goals and success measures.</td></tr>
             <tr><td><code>getGoalUpdate</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One goal update by its exact ARI, with optional related details.</td></tr>
+            <tr><td><code>manageGoalAccess</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Grant, change, or revoke access to a goal, or change its visibility.</td></tr>
+            <tr><td><code>removeConnectionsFromGoals</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Remove one connection type, such as a parent goal, project, follower, or tag, from one or more goals. The goals and the connected items are kept.</td></tr>
+            <tr><td><code>searchGoalCustomFieldDefinitions</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search the custom field definitions available for goals.</td></tr>
+            <tr><td><code>searchGoalMetrics</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Find existing metrics used to measure progress toward goals.</td></tr>
             <tr><td><code>searchGoals</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Find goals by text and structured filters.</td></tr>
+            <tr><td><code>updateGoal</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update a goal&rsquo;s name, owner, About fields, archived state, a custom field value, or one of its metrics or targets.</td></tr>
           </tbody>
         </table>
       </details>
       <h4 id="atlassian-projects">Projects</h4>
       <p>Atlassian Home projects are not in use. Jira projects are in the Jira category.</p>
       <details class="disclosure">
-        <summary>Show 6 denied tools</summary>
+        <summary>Show 11 denied tools</summary>
         <table class="kv">
           <caption class="visually-hidden">atlassian Projects tools, with the type and permission each carries.</caption>
           <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Permission</th><th scope="col">Description</th></tr></thead>
@@ -546,9 +555,14 @@
             <tr><td><code>addConnectionsToProjects</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Add one type of connection to one or more projects.</td></tr>
             <tr><td><code>createProject</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create an Atlassian project.</td></tr>
             <tr><td><code>createProjectUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Create a progress update for an existing project.</td></tr>
+            <tr><td><code>editProjectUpdate</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Edit the summary, target date, or notes of an existing project update, or replace a project&rsquo;s unposted draft update.</td></tr>
             <tr><td><code>getProject</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One project by its exact ARI or key, with optional related details.</td></tr>
             <tr><td><code>getProjectUpdate</code></td><td><span class="chip caps type-chip read">read</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>One project update by its exact ARI, with optional related details.</td></tr>
+            <tr><td><code>manageProjectAccess</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Grant, change, or revoke access to a project, or change its visibility.</td></tr>
+            <tr><td><code>removeConnectionsFromProjects</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Remove one connection type, such as a goal, contributor, dependency, or tag, from one or more projects. The projects and the connected items are kept.</td></tr>
+            <tr><td><code>searchProjectCustomFieldDefinitions</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Search the custom field definitions available for projects.</td></tr>
             <tr><td><code>searchProjects</code></td><td><span class="chip caps type-chip search">search</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Find projects by text and structured filters.</td></tr>
+            <tr><td><code>updateProject</code></td><td><span class="chip caps type-chip write">write</span></td><td><span class="chip caps permission-chip deny">deny</span></td><td>Update a project&rsquo;s name, owner, About fields, archived state, or a custom field value.</td></tr>
           </tbody>
         </table>
       </details>
@@ -860,6 +874,7 @@
     "mcp__atlassian__addFocusComment",
     "mcp__atlassian__addGraphContext",
     "mcp__atlassian__addLoomInteraction",
+    "mcp__atlassian__addLoomObjectLink",
     "mcp__atlassian__addOrEditJiraIssueWorklog",
     "mcp__atlassian__addTeamworkGraphContext",
     "mcp__atlassian__approveBitbucketRepoPullRequest",
@@ -882,6 +897,8 @@
     "mcp__atlassian__createFocusArea",
     "mcp__atlassian__createFocusAreaStatusUpdate",
     "mcp__atlassian__createGoal",
+    "mcp__atlassian__createGoalComment",
+    "mcp__atlassian__createGoalMetric",
     "mcp__atlassian__createGoalUpdate",
     "mcp__atlassian__createJiraAlignItem",
     "mcp__atlassian__createJiraBoard",
@@ -904,7 +921,9 @@
     "mcp__atlassian__duplicateAsk",
     "mcp__atlassian__editConfluenceInfographicForPage",
     "mcp__atlassian__editConfluenceMauiApp",
+    "mcp__atlassian__editGoalUpdate",
     "mcp__atlassian__editJiraEntityProperty",
+    "mcp__atlassian__editProjectUpdate",
     "mcp__atlassian__enableConfluencePublicLink",
     "mcp__atlassian__generateFocusAreaStatusUpdateSummary",
     "mcp__atlassian__getArtifact",
@@ -1033,9 +1052,11 @@
     "mcp__atlassian__manageFocusAreaTags",
     "mcp__atlassian__manageFocusComment",
     "mcp__atlassian__manageFollowers",
+    "mcp__atlassian__manageGoalAccess",
     "mcp__atlassian__manageJiraProjectVersion",
     "mcp__atlassian__manageJiraProjectVersionRelatedWork",
     "mcp__atlassian__manageJiraSprint",
+    "mcp__atlassian__manageProjectAccess",
     "mcp__atlassian__manageStarred",
     "mcp__atlassian__mergeBitbucketRepoPullRequest",
     "mcp__atlassian__moveLoomObjectToFolder",
@@ -1051,6 +1072,8 @@
     "mcp__atlassian__recoverLoomVideo",
     "mcp__atlassian__removeConfluenceContentPermissions",
     "mcp__atlassian__removeConfluenceReaction",
+    "mcp__atlassian__removeConnectionsFromGoals",
+    "mcp__atlassian__removeConnectionsFromProjects",
     "mcp__atlassian__reopenBitbucketRepoPullRequestComment",
     "mcp__atlassian__reopenConfluenceTask",
     "mcp__atlassian__replaceConfluenceContentPermissions",
@@ -1066,9 +1089,12 @@
     "mcp__atlassian__searchCode",
     "mcp__atlassian__searchFocusAreas",
     "mcp__atlassian__searchFocusTags",
+    "mcp__atlassian__searchGoalCustomFieldDefinitions",
+    "mcp__atlassian__searchGoalMetrics",
     "mcp__atlassian__searchGoals",
     "mcp__atlassian__searchInsightsResources",
     "mcp__atlassian__searchJsmRequests",
+    "mcp__atlassian__searchProjectCustomFieldDefinitions",
     "mcp__atlassian__searchProjects",
     "mcp__atlassian__searchTalentPositions",
     "mcp__atlassian__searchTalentSkillTaxonomy",
@@ -1098,12 +1124,14 @@
     "mcp__atlassian__updateConfluenceComment",
     "mcp__atlassian__updateConfluenceCommentResolution",
     "mcp__atlassian__updateFocusArea",
+    "mcp__atlassian__updateGoal",
     "mcp__atlassian__updateJiraAlignItem",
     "mcp__atlassian__updateJiraProject",
     "mcp__atlassian__updateJiraScreen",
     "mcp__atlassian__updateJsmOpsAlert",
     "mcp__atlassian__updateLoomObjectMetadata",
     "mcp__atlassian__updateLoomObjectVisibility",
+    "mcp__atlassian__updateProject",
     "mcp__atlassian__updateTalentPositionFocusAreaMappings",
     "mcp__atlassian__updateTalentWorkerSkillMappings",
     "mcp__atlassian__updateTeam",
@@ -1215,6 +1243,7 @@ disabled_tools = [
   "addFocusComment",
   "addGraphContext",
   "addLoomInteraction",
+  "addLoomObjectLink",
   "addOrEditJiraIssueWorklog",
   "addTeamworkGraphContext",
   "approveBitbucketRepoPullRequest",
@@ -1237,6 +1266,8 @@ disabled_tools = [
   "createFocusArea",
   "createFocusAreaStatusUpdate",
   "createGoal",
+  "createGoalComment",
+  "createGoalMetric",
   "createGoalUpdate",
   "createJiraAlignItem",
   "createJiraBoard",
@@ -1259,7 +1290,9 @@ disabled_tools = [
   "duplicateAsk",
   "editConfluenceInfographicForPage",
   "editConfluenceMauiApp",
+  "editGoalUpdate",
   "editJiraEntityProperty",
+  "editProjectUpdate",
   "enableConfluencePublicLink",
   "generateFocusAreaStatusUpdateSummary",
   "getArtifact",
@@ -1388,9 +1421,11 @@ disabled_tools = [
   "manageFocusAreaTags",
   "manageFocusComment",
   "manageFollowers",
+  "manageGoalAccess",
   "manageJiraProjectVersion",
   "manageJiraProjectVersionRelatedWork",
   "manageJiraSprint",
+  "manageProjectAccess",
   "manageStarred",
   "mergeBitbucketRepoPullRequest",
   "moveLoomObjectToFolder",
@@ -1406,6 +1441,8 @@ disabled_tools = [
   "recoverLoomVideo",
   "removeConfluenceContentPermissions",
   "removeConfluenceReaction",
+  "removeConnectionsFromGoals",
+  "removeConnectionsFromProjects",
   "reopenBitbucketRepoPullRequestComment",
   "reopenConfluenceTask",
   "replaceConfluenceContentPermissions",
@@ -1421,9 +1458,12 @@ disabled_tools = [
   "searchCode",
   "searchFocusAreas",
   "searchFocusTags",
+  "searchGoalCustomFieldDefinitions",
+  "searchGoalMetrics",
   "searchGoals",
   "searchInsightsResources",
   "searchJsmRequests",
+  "searchProjectCustomFieldDefinitions",
   "searchProjects",
   "searchTalentPositions",
   "searchTalentSkillTaxonomy",
@@ -1453,12 +1493,14 @@ disabled_tools = [
   "updateConfluenceComment",
   "updateConfluenceCommentResolution",
   "updateFocusArea",
+  "updateGoal",
   "updateJiraAlignItem",
   "updateJiraProject",
   "updateJiraScreen",
   "updateJsmOpsAlert",
   "updateLoomObjectMetadata",
   "updateLoomObjectVisibility",
+  "updateProject",
   "updateTalentPositionFocusAreaMappings",
   "updateTalentWorkerSkillMappings",
   "updateTeam",
